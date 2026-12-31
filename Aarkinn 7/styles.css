@@ -1,0 +1,780 @@
+/* ==========================================================================
+   LEGACY BRIDGE — JOURNEY SECTION (1:1 FIGMA / LIVE BUILD)
+   Font Family: 'Endcap Grotesk', Hanken, Arial, sans-serif
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. FONT DEFINITIONS
+   -------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800;900&display=swap');
+
+@font-face {
+  font-family: 'Endcap Grotesk';
+  src: url('assets/fonts/hanken-grotesk-variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Hanken';
+  src: url('assets/fonts/hanken-grotesk-normal-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Hanken';
+  src: url('assets/fonts/hanken-grotesk-normal-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Hanken';
+  src: url('assets/fonts/hanken-grotesk-normal-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+   2. DESIGN TOKENS (1:1 from Figma / Legacy Bridge)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Font Stack requested */
+  --font: 'Endcap Grotesk', Hanken, Arial, sans-serif;
+  --font-display: 'Endcap Grotesk', Hanken, Arial, sans-serif;
+
+  /* Colors */
+  --text-ink: #082a1c;
+  --text-muted: #64707a;
+  --text-inverse: #ffffff;
+  --text-inverse-muted: #94a3b8;
+  --brand-primary: #082a1c;
+  --brand-secondary: #94a3b8;
+  --brand-accent: #cdff8c;
+  --surface-white: #ffffff;
+  --surface-page: #ffffff;
+  --surface-card: #f4f7f9;
+  --surface-section: #f4f7f9;
+  --surface-accent: #dde3e7;
+  --surface-subtle: #dde3e7;
+  --border-divider: #dde3e7;
+
+  /* Radius */
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-full: 999px;
+
+  /* Layout */
+  --container-w: 100%;
+  --page-pad: max(100px, 5.2vw);
+  --section-pad: 120px;
+  --stone: #343330;
+  --rise-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 1599px) {
+  :root { --page-pad: 40px; }
+}
+
+@media (max-width: 767px) {
+  :root { --page-pad: 16px; }
+}
+
+/* --------------------------------------------------------------------------
+   3. BASE RESET & TYPOGRAPHY CLASSES
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font);
+  font-size: 16px;
+  background-color: var(--surface-page);
+  color: var(--text-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--surface-page);
+}
+
+img, picture {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Typography styles matching live system */
+.h2 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.6vw, 56px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.text-md {
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.sub-sb {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.body-sb {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.02em;
+}
+
+.caption {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+}
+
+/* --------------------------------------------------------------------------
+   4. ANNOUNCEMENT BANNER
+   -------------------------------------------------------------------------- */
+.announce {
+  background: var(--brand-accent);
+  color: var(--brand-primary);
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 50;
+  padding: 0 48px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.announce__inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.announce__text {
+  font-weight: 600;
+}
+
+.announce__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 500;
+}
+
+.announce__link-short {
+  display: none;
+}
+
+.announce__close {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.announce__close:hover {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   5. SITE HEADER & NAVIGATION
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(8, 42, 28, 0.08);
+}
+
+.site-header__inner {
+  height: 72px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.site-header__logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.site-header__logo-img {
+  height: 28px;
+  width: auto;
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.site-header__link {
+  color: var(--text-ink);
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.15s ease;
+  position: relative;
+}
+
+.site-header__link:hover,
+.site-header__link.is-active {
+  color: var(--brand-primary);
+  font-weight: 600;
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Button styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-12);
+  font: 600 15px/22px var(--font);
+  letter-spacing: -0.03em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--brand-primary);
+  color: var(--text-inverse);
+}
+
+.btn-primary:hover {
+  background: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: var(--brand-primary);
+}
+
+.btn-outline {
+  background: var(--surface-white);
+  color: var(--brand-primary);
+  border-color: var(--brand-primary);
+}
+
+.btn-outline:hover {
+  background: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: var(--brand-primary);
+}
+
+.cta-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   6. JOURNEY SECTION (1:1 FIGMA DESKTOP 865:2 V3 "MORE AIR")
+   -------------------------------------------------------------------------- */
+.journey {
+  background: var(--surface-section);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px;
+  padding: var(--section-pad) 0;
+  font-family: var(--font);
+  color: var(--text-ink);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Background repeating logo tile watermark */
+.journey::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/04-journey/pattern-tile.svg") 0 0 / 100px 100px repeat;
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+.journey > * {
+  position: relative;
+}
+
+/* Header */
+.journey .journey-header {
+  width: 100%;
+  max-width: var(--container-w);
+  box-sizing: border-box;
+  padding: 0 var(--page-pad);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+}
+
+.journey .journey-title {
+  margin: 0;
+  color: var(--brand-primary);
+  width: 100%;
+}
+
+.journey .journey-subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  width: 100%;
+  max-width: 720px;
+}
+
+/* Stage: 1440 × 2735 Centred in the frame */
+.journey .journey-stage {
+  position: relative;
+  width: 1440px;
+  max-width: 100%;
+  margin: 0 auto;
+  height: 2735px;
+  flex-shrink: 0;
+}
+
+/* Path/Journey SVG: 302 × 2186 placed at left: 558px, top: 59px */
+.journey .journey-svg {
+  position: absolute;
+  left: 558px;
+  top: 59px;
+  width: 302px;
+  height: 2186px;
+  overflow: visible;
+  display: block;
+  z-index: 1;
+}
+
+.journey .journey-svg-dots {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1 7;
+  animation: journey-flow 0.4s linear infinite;
+}
+
+@keyframes journey-flow {
+  to {
+    stroke-dashoffset: -8;
+  }
+}
+
+.journey .journey-svg-progress {
+  fill: none;
+  stroke: var(--brand-accent);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: var(--path-len, 4000);
+  stroke-dashoffset: var(--path-len, 4000);
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+/* Traveling Marker Pulses */
+.journey .journey-marker {
+  transition: opacity 0.35s ease;
+}
+
+.journey .journey-marker.is-hidden {
+  opacity: 0;
+}
+
+.journey .journey-marker-ring {
+  fill: none;
+  stroke: var(--brand-primary);
+  stroke-width: 2;
+  opacity: 0.8;
+}
+
+.journey .journey-marker-pulse {
+  fill: none;
+  stroke: var(--brand-primary);
+  stroke-width: 2;
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: journey-pulse 2.4s ease-out infinite;
+}
+
+.journey .journey-marker-pulse-2 {
+  animation-delay: 0.5s;
+}
+
+.journey .journey-marker-pulse-3 {
+  stroke: var(--brand-primary);
+  animation-delay: 1s;
+}
+
+@keyframes journey-pulse {
+  0% {
+    transform: scale(0.72);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* Milestone Nodes */
+.journey .journey-nodes,
+.journey .journey-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.journey .journey-node {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  margin: -8px 0 0 -8px;
+  border-radius: var(--radius-full);
+  background: var(--text-inverse-muted);
+  color: var(--surface-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition: background-color 0.4s ease, color 0.4s ease, transform 0.3s ease;
+  z-index: 3;
+}
+
+.journey .journey-node-icon {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.journey .journey-node.is-done,
+.journey .journey-node.is-active {
+  background: var(--brand-primary);
+  color: var(--text-inverse);
+}
+
+.journey .journey-node.is-active {
+  transform: scale(1.05);
+}
+
+/* Precise Node coordinates (stage-relative) */
+.journey .journey-node-1 { left: 695px; top: 36px; }
+.journey .journey-node-2 { left: 535px; top: 431.2px; }
+.journey .journey-node-3 { left: 835px; top: 809.5px; }
+.journey .journey-node-4 { left: 575px; top: 1161.8px; }
+.journey .journey-node-5 { left: 815px; top: 1538.8px; }
+.journey .journey-node-6 { left: 595px; top: 1904.1px; }
+.journey .journey-node-7 { left: 695px; top: 2220px; }
+
+/* --------------------------------------------------------------------------
+   7. JOURNEY CARDS (Stage coordinates & soft accent halo)
+   -------------------------------------------------------------------------- */
+.journey .journey-card {
+  position: absolute;
+  width: 360px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px;
+  background: var(--surface-white);
+  border-radius: var(--radius-12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  transition: box-shadow 0.6s ease, opacity 0.8s var(--rise-ease), transform 0.8s var(--rise-ease);
+  z-index: 2;
+}
+
+/* Active step: soft accent halo identical to reference */
+.journey .journey-card.is-active {
+  box-shadow: 0 0 14px 4px rgba(205, 255, 140, 0.22),
+              0 16px 60px 13px rgba(205, 255, 140, 0.34),
+              0 0 32px rgba(205, 255, 140, 0.36);
+}
+
+/* Exact Card x/y coordinates from Figma & Reference */
+.journey .journey-card-1 { left: 52.5px; top: 0; }
+.journey .journey-card-2 { left: 909px; top: 337.95px; }
+.journey .journey-card-3 { left: 114px; top: 716.25px; }
+.journey .journey-card-4 { left: 933px; top: 1059.55px; }
+.journey .journey-card-5 { left: 92.9px; top: 1445.55px; }
+.journey .journey-card-6 { left: 940px; top: 1839.15px; }
+.journey .journey-card-7 { left: 544px; top: 2369.85px; }
+
+.journey .journey-card-image {
+  width: 100%;
+  background: var(--surface-card);
+  border-radius: var(--radius-8);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.journey .journey-card-image::before {
+  content: "";
+  display: block;
+  grid-area: 1 / 1;
+  width: 100%;
+  padding-top: 62.5%; /* 16:10 aspect ratio */
+}
+
+.journey .journey-card-image picture {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.journey .journey-card-image .journey-card-visual {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.journey .journey-card-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 16px 16px;
+}
+
+.journey .journey-card-step {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.journey .journey-card-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+.journey .journey-card-title {
+  margin: 0;
+  color: var(--text-ink);
+  width: 100%;
+}
+
+.journey .journey-card-desc {
+  margin: 0;
+  color: var(--text-muted);
+  width: 100%;
+}
+
+.journey .journey-card-note {
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  background: var(--surface-section);
+  border-radius: var(--radius-8);
+  color: var(--text-ink);
+}
+
+/* --------------------------------------------------------------------------
+   8. JOURNEY CTA
+   -------------------------------------------------------------------------- */
+.journey .journey-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.journey .journey-cta .btn {
+  padding: 12px 28px;
+}
+
+.journey .journey-cta-note {
+  margin: 0;
+  color: var(--text-muted);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   9. RESPONSIVE FALLBACKS (Tablet & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199px) {
+  .journey .journey-stage {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+    padding: 16px 16px 0;
+    box-sizing: border-box;
+  }
+
+  .journey .journey-svg,
+  .journey .journey-nodes {
+    display: none;
+  }
+
+  .journey .journey-cards {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .journey .journey-card {
+    position: relative;
+    left: auto !important;
+    top: auto !important;
+    width: 100%;
+    max-width: 480px;
+    overflow: visible;
+  }
+
+  .journey .journey-card:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 3px;
+    height: 48px;
+    margin-left: -1.5px;
+    background:
+      linear-gradient(var(--brand-accent), var(--brand-accent)) center top / 3px calc(var(--fill, 0) * 51px) no-repeat,
+      url("assets/04-journey/path-mobile-dotted.svg") center / 2px 50px no-repeat;
+    transition: background-size 0.25s linear;
+    pointer-events: none;
+  }
+
+  .journey .journey-card-image {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 767px) {
+  .announce {
+    padding: 0 16px;
+    font-size: 13px;
+  }
+
+  .announce__link-full {
+    display: none;
+  }
+
+  .announce__link-short {
+    display: inline;
+  }
+
+  .site-header__nav {
+    display: none;
+  }
+
+  .journey {
+    padding: 64px 0;
+    gap: 32px;
+  }
+
+  .journey .journey-header {
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  .journey .journey-card {
+    max-width: none;
+    padding: 8px;
+    gap: 12px;
+  }
+
+  .journey .journey-card-text {
+    padding: 4px 16px 16px;
+  }
+
+  .journey .journey-cta {
+    width: 100%;
+    padding: 32px 16px 0;
+    box-sizing: border-box;
+    gap: 16px;
+  }
+
+  .journey .journey-cta-note {
+    white-space: normal;
+  }
+}

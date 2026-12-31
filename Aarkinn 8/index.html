@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connected Thinking &mdash; ZeynApp / Aarkinn</title>
+  
+  <!-- Font Configuration: 'Endcap Grotesk', Hanken, Arial, sans-serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..900;1,300..900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       SIDE NOMINEE BADGE (RIGHT VIEWPORT DOCK)
+       ========================================================================= -->
+  <aside class="nominee-ribbon" aria-label="Awwwards / Site of the Day Nominee">
+    <div class="nominee-inner">
+      <span class="nominee-icon">W.</span>
+      <span class="nominee-label">Nominee</span>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       MAIN SECTION: CONNECTED THINKING
+       ========================================================================= -->
+  <main class="page-wrap" id="top">
+    
+    <section class="section-connected" id="connected-thinking">
+      <div class="shell">
+        
+        <!-- --- TOP ROW: HEADLINE & OVERVIEW COPY --- -->
+        <div class="connected-hero-grid">
+          
+          <!-- Left Column: Display Typography -->
+          <div class="hero-left-col">
+            <h1 class="display-title">
+              <span class="display-line">WE BELIEVE IN</span>
+              <span class="display-line display-accent">CONNECTED</span>
+              <span class="display-line">THINKING</span>
+            </h1>
+          </div>
+
+          <!-- Right Column: Lead Statement & CTA Button -->
+          <div class="hero-right-col">
+            <p class="hero-lead-text">
+              We believe great digital experiences are never the result of isolated decisions. They emerge when strategy, design and delivery work together as one connected system.
+            </p>
+            
+            <div class="hero-action-group">
+              <a href="#system-architecture-section" class="btn-schedule">
+                <span>SCHEDULE CALL</span>
+                <svg class="btn-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+
+              <a href="#story" class="hero-story-link">
+                <span>Read the ZeynApp digital experience story</span>
+                <span class="story-link-line"></span>
+              </a>
+            </div>
+          </div>
+
+        </div><!-- /connected-hero-grid -->
+
+        <!-- --- SYSTEM ARCHITECTURE SECTION (CONTINUOUS NATURAL SCROLL) --- -->
+        <div class="system-architecture-section" id="system-architecture-section">
+          
+          <div class="system-diagram-container" id="system-diagram-container">
+            
+            <!-- Dynamic SVG Connectors Layer -->
+            <svg class="system-connectors-svg" id="system-connectors-svg" aria-hidden="true">
+              <line id="line-consulting" class="connector-line line-consulting" stroke-dasharray="4 4" />
+              <line id="line-strategy" class="connector-line line-strategy" stroke-dasharray="4 4" />
+              <line id="line-design" class="connector-line line-design" stroke-dasharray="4 4" />
+              <line id="line-delivery" class="connector-line line-delivery" stroke-dasharray="4 4" />
+            </svg>
+
+            <!-- Central Node: SYSTEM THINKING (Rose Card Hub) -->
+            <article class="system-card card-pink card-center" id="card-hub" data-card="hub">
+              <div class="card-inner">
+                <header class="card-header">
+                  <h2 class="card-title hub-title">SYSTEM THINKING</h2>
+                  <p class="card-subtitle hub-subtitle">Everything works better when connected.</p>
+                </header>
+                <ul class="card-bullet-list hub-list">
+                  <li>Strategy, design and delivery alignment</li>
+                  <li>Cross-team collaboration</li>
+                  <li>Long-term system thinking</li>
+                  <li>Continuous improvement mindset</li>
+                </ul>
+                <div class="card-divider hub-divider"></div>
+                <footer class="card-footer">
+                  <p class="card-quote hub-quote">&ldquo;Not a service provider, but an organizational partner.&rdquo;</p>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Grid Layout of 4 Outer Discipline Nodes -->
+            <div class="system-grid" id="system-grid">
+
+              <!-- Node 1: CONSULTING (Top Left) -->
+              <article class="system-card card-dark card-consulting" id="card-consulting" data-card="consulting">
+                <div class="card-inner">
+                  <header class="card-header">
+                    <h2 class="card-title">CONSULTING</h2>
+                    <p class="card-subtitle">Clarity before action.</p>
+                  </header>
+                  <ul class="card-bullet-list">
+                    <li>Business goals &amp; growth objectives</li>
+                    <li>Customer and stakeholder alignment</li>
+                    <li>Problem definition &amp; opportunity framing</li>
+                    <li>Decision support for digital investments</li>
+                  </ul>
+                  <div class="card-divider"></div>
+                  <footer class="card-footer">
+                    <p class="card-quote">&ldquo;It starts not with &lsquo;what should we do&rsquo; but &lsquo;what should we avoid.&rsquo;&rdquo;</p>
+                  </footer>
+                </div>
+              </article>
+
+              <!-- Node 2: STRATEGY (Top Right) -->
+              <article class="system-card card-dark card-strategy" id="card-strategy" data-card="strategy">
+                <div class="card-inner">
+                  <header class="card-header">
+                    <h2 class="card-title">STRATEGY</h2>
+                    <p class="card-subtitle">Turning insight into direction.</p>
+                  </header>
+                  <ul class="card-bullet-list">
+                    <li>Customer journey &amp; experience strategy</li>
+                    <li>Information architecture &amp; content logic</li>
+                    <li>Digital product &amp; platform strategy</li>
+                    <li>Measurement &amp; success frameworks</li>
+                  </ul>
+                  <div class="card-divider"></div>
+                  <footer class="card-footer">
+                    <p class="card-quote">&ldquo;Strategy is not a document placed before design; it&rsquo;s the reference point for all decisions.&rdquo;</p>
+                  </footer>
+                </div>
+              </article>
+
+              <!-- Node 3: DESIGN (Bottom Left) -->
+              <article class="system-card card-dark card-design" id="card-design" data-card="design">
+                <div class="card-inner">
+                  <header class="card-header">
+                    <h2 class="card-title">DESIGN</h2>
+                    <p class="card-subtitle">Designing experiences with intent.</p>
+                  </header>
+                  <ul class="card-bullet-list">
+                    <li>Experience-led UI/UX design</li>
+                    <li>Design systems &amp; visual language</li>
+                    <li>Motion &amp; interaction principles</li>
+                    <li>Prototyping &amp; usability validation</li>
+                  </ul>
+                  <div class="card-divider"></div>
+                  <footer class="card-footer">
+                    <p class="card-quote">&ldquo;Visual design is the result here; the real work is designing the experience.&rdquo;</p>
+                  </footer>
+                </div>
+              </article>
+
+              <!-- Node 4: DELIVERY (Bottom Right) -->
+              <article class="system-card card-dark card-delivery" id="card-delivery" data-card="delivery">
+                <div class="card-inner">
+                  <header class="card-header">
+                    <h2 class="card-title">DELIVERY</h2>
+                    <p class="card-subtitle">Building systems that last.</p>
+                  </header>
+                  <ul class="card-bullet-list">
+                    <li>Front-end engineering &amp; modern stacks</li>
+                    <li>Scalable component-based architecture</li>
+                    <li>Performance, accessibility &amp; QA</li>
+                    <li>Launch, optimisation &amp; continuous support</li>
+                  </ul>
+                  <div class="card-divider"></div>
+                  <footer class="card-footer">
+                    <p class="card-quote">&ldquo;Not just going live, but delivering a sustainable system.&rdquo;</p>
+                  </footer>
+                </div>
+              </article>
+
+            </div><!-- /system-grid -->
+
+          </div><!-- /system-diagram-container -->
+
+          <!-- Tagline Beneath Architecture -->
+          <div class="system-tagline-wrap" id="system-tagline-wrap">
+            <h3 class="system-tagline">&ldquo;FOUR DISCIPLINES. ONE CONNECTED SYSTEM.&rdquo;</h3>
+          </div>
+
+        </div><!-- /system-architecture-section -->
+
+      </div><!-- /shell -->
+
+    </section><!-- /section-connected -->
+
+    <!-- Spacer / Next Section for continuous smooth scroll -->
+    <section class="section-footer-flow" id="story">
+      <div class="shell">
+        <div class="footer-flow-box">
+          <p class="flow-pill">THE CONNECTED PROMISE</p>
+          <h2 class="flow-title">Ready to align strategy, design &amp; delivery?</h2>
+          <a href="#top" class="flow-btn">Back to Top &uarr;</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       BOTTOM FLOATING NAVIGATION DOCK
+       ========================================================================= -->
+  <div class="dock-wrapper">
+    <nav class="bottom-dock" aria-label="Quick Actions Navigation">
+      
+      <!-- Menu Button -->
+      <button class="dock-btn-menu" id="dock-menu-btn" aria-label="Open Navigation Menu">
+        <span class="dock-hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span class="dock-menu-text">Menu</span>
+      </button>
+
+      <!-- Center Brand Identity -->
+      <a href="#top" class="dock-brand" aria-label="ZeynApp Home">
+        <span class="dock-brand-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M4 6h16l-10 12h10v2H4l10-12H4V6z"/>
+          </svg>
+        </span>
+        <span class="dock-brand-title">ZeynApp</span>
+      </a>
+
+      <!-- Contact Us CTA -->
+      <a href="#contact" class="dock-btn-contact">
+        <span>Contact Us</span>
+        <svg class="dock-contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7 7 17 7 17 17"></polyline>
+        </svg>
+      </a>
+
+    </nav>
+  </div><!-- /dock-wrapper -->
+
+  <script src="app.js"></script>
+</body>
+</html>

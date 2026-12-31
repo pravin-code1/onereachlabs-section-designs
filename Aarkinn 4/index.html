@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Who We Work With &mdash; OneReach Labs Section Design 4</title>
+  <meta name="description" content="Interactive 6-card grid with signature acid hover micro-interactions, custom SVGs, and responsive layout built for OneReach Labs.">
+
+  <!-- Preload Custom Fonts -->
+  <link rel="preload" href="assets/fonts/hanken-grotesk-variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/fraunces-italic-300_900.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Google Fonts Fallback / Supplement -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Hanken+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Ambient Top Navigation Bar (OneReach Labs Section Header) -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="brand-badge-group">
+          <span class="brand-title">OneReach <span>Labs</span></span>
+          <span class="brand-pill">Section 04</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Content Mode Switcher: Endcap Reference vs Aarkinn Practice -->
+        <div class="toggle-group" role="tablist" aria-label="Content Mode">
+          <button type="button" class="toggle-btn is-active" id="btn-mode-endcap" role="tab" aria-selected="true" title="View original Endcap Design content as shown in recording">
+            Endcap Original
+          </button>
+          <button type="button" class="toggle-btn" id="btn-mode-aarkinn" role="tab" aria-selected="false" title="View tailored AARK Innovations Consulting Practices">
+            AARK Innovations
+          </button>
+        </div>
+
+        <!-- Continuous Animation Toggle -->
+        <button type="button" class="theme-toggle-btn" id="anim-toggle" title="Toggle continuous SVG animation" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span id="anim-toggle-label">Play SVGs</span>
+        </button>
+
+        <!-- OneReach Labs Theme Switcher (Light / Midnight Dark) -->
+        <button type="button" class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark/light theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <span class="theme-label">Theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- =======================================================================
+         WHO WE WORK WITH SECTION (.hx-paths)
+         ======================================================================= -->
+    <section class="shell hx-paths is-drawable" id="who-we-work-with" aria-labelledby="paths-title">
+      
+      <!-- Section Header: Eyebrow | Title | Description -->
+      <div class="re-section-head">
+        <p class="eyebrow" id="section-eyebrow">Who we work with</p>
+        <h2 id="paths-title">
+          <span class="title-bold" id="section-title-line1">WHO WE</span><br>
+          <em class="title-serif" id="section-title-line2">work with.</em>
+        </h2>
+        <p id="section-desc">
+          We design websites for businesses of every kind, from local shops and restaurants to professional firms, contractors, and real estate companies.
+        </p>
+      </div>
+
+      <!-- 3x2 Interactive Card Grid -->
+      <div class="hx-path-grid" id="path-grid" role="list">
+        
+        <!-- CARD 01: Local Businesses -->
+        <a class="hx-path" href="#local-businesses" role="listitem" id="card-1">
+          <!-- Storefront Line Drawing with Hanging OPEN Sign -->
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <path class="hx-ln" pathLength="1" d="M12 90H148"/>
+            <path class="hx-ln" pathLength="1" d="M34 90V52H126V90"/>
+            <path class="hx-fill" d="M28 40H132L126 54H34Z"/>
+            <path class="hx-ln" pathLength="1" d="M28 40H132L126 54H34ZM48 40l-3 14M68 40l-1 14M92 40l1 14M112 40l3 14"/>
+            <path class="hx-ln" pathLength="1" d="M44 64H80V82H44ZM92 90V64h20v26"/>
+            <g class="hx-swing">
+              <path class="hx-ln" pathLength="1" d="M54 26l8-10 8 10"/>
+              <path class="hx-fill" d="M44 24H80V36H44Z"/>
+              <text class="hx-svg-label" x="62" y="33" text-anchor="middle">OPEN</text>
+            </g>
+          </svg>
+          <span class="hx-path-n" data-field="num">01</span>
+          <h3 data-field="title">Local businesses</h3>
+          <p data-field="desc">A clear, fast website that answers what customers ask before they call, and brings in more inquiries.</p>
+          <span class="hx-path-go" aria-hidden="true">
+            <svg class="ui-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 18 18 6M6 6h12v12"/>
+            </svg>
+          </span>
+        </a>
+
+        <!-- CARD 02: Restaurants and Retail -->
+        <a class="hx-path" href="#restaurants-retail" role="listitem" id="card-2">
+          <!-- Retail Warehouse & Glowing Bay Entry -->
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <path class="hx-ln" pathLength="1" d="M8 88H152"/>
+            <path class="hx-ln" pathLength="1" d="M14 88V46H112V88"/>
+            <path class="hx-ln" pathLength="1" d="M46 46V88M78 46V88"/>
+            <path class="hx-ln hx-soft" pathLength="1" d="M20 54H40M52 54H72M84 54H106"/>
+            <path class="hx-fill hx-endcap" d="M112 34H148V88H112Z"/>
+            <path class="hx-ln" pathLength="1" d="M124 88V72h12v16"/>
+            <path class="hx-ln" pathLength="1" d="M20 88V70h20v18M52 88V70h20v18M84 88V70h20v18"/>
+          </svg>
+          <span class="hx-path-n" data-field="num">02</span>
+          <h3 data-field="title">Restaurants and retail</h3>
+          <p data-field="desc">A page for every location, with hours, menus, ordering, and the details that bring people in.</p>
+          <span class="hx-path-go" aria-hidden="true">
+            <svg class="ui-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 18 18 6M6 6h12v12"/>
+            </svg>
+          </span>
+        </a>
+
+        <!-- CARD 03: Professional Firms -->
+        <a class="hx-path" href="#professional-firms" role="listitem" id="card-3">
+          <!-- Modern Architectural Office with Sequential Window Lights -->
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <path class="hx-ln" pathLength="1" d="M14 90H146"/>
+            <path class="hx-ln" pathLength="1" d="M34 90V18H126V90"/>
+            <rect class="hx-win" style="--i:0" x="44" y="28" width="12" height="9"/>
+            <rect class="hx-win" style="--i:1" x="64" y="28" width="12" height="9"/>
+            <rect class="hx-win" style="--i:2" x="84" y="28" width="12" height="9"/>
+            <rect class="hx-win" style="--i:3" x="104" y="28" width="12" height="9"/>
+            <rect class="hx-win" style="--i:4" x="44" y="43" width="12" height="9"/>
+            <rect class="hx-win" style="--i:5" x="64" y="43" width="12" height="9"/>
+            <rect class="hx-win" style="--i:6" x="84" y="43" width="12" height="9"/>
+            <rect class="hx-win" style="--i:7" x="104" y="43" width="12" height="9"/>
+            <rect class="hx-win" style="--i:8" x="44" y="58" width="12" height="9"/>
+            <rect class="hx-win" style="--i:9" x="64" y="58" width="12" height="9"/>
+            <rect class="hx-win" style="--i:10" x="84" y="58" width="12" height="9"/>
+            <rect class="hx-win" style="--i:11" x="104" y="58" width="12" height="9"/>
+            <rect class="hx-win" style="--i:12" x="44" y="73" width="12" height="9"/>
+            <rect class="hx-win" style="--i:13" x="64" y="73" width="12" height="9"/>
+            <rect class="hx-win" style="--i:14" x="84" y="73" width="12" height="9"/>
+            <rect class="hx-win" style="--i:15" x="104" y="73" width="12" height="9"/>
+            <path class="hx-ln" pathLength="1" d="M72 90V80h16v10"/>
+          </svg>
+          <span class="hx-path-n" data-field="num">03</span>
+          <h3 data-field="title">Professional firms</h3>
+          <p data-field="desc">A portfolio and people pages for architects, designers, and other firms, with inquiries that reach a partner.</p>
+          <span class="hx-path-go" aria-hidden="true">
+            <svg class="ui-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 18 18 6M6 6h12v12"/>
+            </svg>
+          </span>
+        </a>
+
+        <!-- CARD 04: Contractors and Builders -->
+        <a class="hx-path" href="#contractors-builders" role="listitem" id="card-4">
+          <!-- Tower Crane with Vertically Bobbing Load and Building Foundation -->
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <path class="hx-ln" pathLength="1" d="M10 92H150"/>
+            <path class="hx-ln" pathLength="1" d="M36 92V14M30 92V14M30 22l6 8M36 30l-6 8M30 38l6 8M36 46l-6 8M30 54l6 8"/>
+            <path class="hx-ln" pathLength="1" d="M20 16H138M20 16v8h10"/>
+            <g class="hx-bob">
+              <path class="hx-ln" pathLength="1" d="M112 16V44"/>
+              <path class="hx-fill" d="M100 44H124V60H100Z"/>
+            </g>
+            <path class="hx-ln" pathLength="1" d="M70 92V68H136V92"/>
+            <path class="hx-ln hx-soft" pathLength="1" d="M70 80H136M92 68V92M114 68V92"/>
+          </svg>
+          <span class="hx-path-n" data-field="num">04</span>
+          <h3 data-field="title">Contractors and builders</h3>
+          <p data-field="desc">Finished projects with the scope written out, the license on every page, and bid requests that reach the estimator.</p>
+          <span class="hx-path-go" aria-hidden="true">
+            <svg class="ui-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 18 18 6M6 6h12v12"/>
+            </svg>
+          </span>
+        </a>
+
+        <!-- CARD 05: Real Estate -->
+        <a class="hx-path" href="#real-estate" role="listitem" id="card-5">
+          <!-- Commercial Property with Hanging Swinging LEASE Sign -->
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <path class="hx-ln" pathLength="1" d="M14 90H146"/>
+            <path class="hx-ln" pathLength="1" d="M30 90V30H90V90"/>
+            <path class="hx-ln" pathLength="1" d="M24 30H96"/>
+            <path class="hx-ln" pathLength="1" d="M42 42h12v10H42zM66 42h12v10H66zM42 62h12v10H42zM66 62h12v10H66z"/>
+            <path class="hx-fill" d="M54 90V76h12v14z"/>
+            <path class="hx-ln" pathLength="1" d="M120 90V56"/>
+            <g class="hx-swing">
+              <path class="hx-fill" d="M104 38H136V56H104Z"/>
+              <text class="hx-svg-label" x="120" y="50" text-anchor="middle">LEASE</text>
+            </g>
+          </svg>
+          <span class="hx-path-n" data-field="num">05</span>
+          <h3 data-field="title">Real estate</h3>
+          <p data-field="desc">Websites for brokerages, property managers, owners, and developers, with listings, availability, and leasing contacts.</p>
+          <span class="hx-path-go" aria-hidden="true">
+            <svg class="ui-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 18 18 6M6 6h12v12"/>
+            </svg>
+          </span>
+        </a>
+
+        <!-- CARD 06: New Locations -->
+        <a class="hx-path" href="#new-locations" role="listitem" id="card-6">
+          <!-- Kiosk Directory with Bouncing Staggered Location Pins -->
+          <svg viewBox="0 0 160 100" aria-hidden="true">
+            <path class="hx-ln" pathLength="1" d="M14 12H146V90H14Z"/>
+            <path class="hx-ln" pathLength="1" d="M14 24H146"/>
+            <path class="hx-ln" pathLength="1" d="M24 36H60V80H24ZM62 36H98V80H62ZM100 36H136V80H100Z"/>
+            <path class="hx-ln hx-soft" pathLength="1" d="M30 70H52M68 70H90M106 70H128"/>
+            <path class="hx-fill hx-pin" style="--i:0" d="M42 60c-6-8-8-11-8-14a8 8 0 0 1 16 0c0 3-2 6-8 14z"/>
+            <path class="hx-fill hx-pin" style="--i:1" d="M80 60c-6-8-8-11-8-14a8 8 0 0 1 16 0c0 3-2 6-8 14z"/>
+            <path class="hx-fill hx-pin" style="--i:2" d="M118 60c-6-8-8-11-8-14a8 8 0 0 1 16 0c0 3-2 6-8 14z"/>
+          </svg>
+          <span class="hx-path-n" data-field="num">06</span>
+          <h3 data-field="title">New locations</h3>
+          <p data-field="desc">A coming-soon page, a Google profile that appears before you open, and signs that point to the right page.</p>
+          <span class="hx-path-go" aria-hidden="true">
+            <svg class="ui-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 18 18 6M6 6h12v12"/>
+            </svg>
+          </span>
+        </a>
+
+      </div><!-- /.hx-path-grid -->
+
+      <!-- Bottom Links Row (with Animated Arrow Translation) -->
+      <div class="hx-paths-more" role="navigation" aria-label="Related links">
+        <a class="text-link" href="#everyone">
+          <span>Everyone we work with</span>
+          <svg class="ui-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 18 18 6M6 6h12v12"/>
+          </svg>
+        </a>
+        <a class="text-link" href="#city-guides">
+          <span>City guides</span>
+          <svg class="ui-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 18 18 6M6 6h12v12"/>
+          </svg>
+        </a>
+        <a class="text-link" href="#website-check">
+          <span>Free website check</span>
+          <svg class="ui-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 18 18 6M6 6h12v12"/>
+          </svg>
+        </a>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

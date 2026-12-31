@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>crojungle &mdash; Be The King in Your Digital Jungle</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="cro-body">
+
+  <!-- =========================================================================
+       TWO-STEP NOTCH NAVIGATION (FIXED OVERLAY)
+       ========================================================================= -->
+  <nav class="twostep-nav" id="twostep-nav" data-nav-status="closed" data-nav-scrolled="false" aria-label="Main Navigation">
+    <!-- Backdrop Blur Overlay -->
+    <div class="twostep-bg" id="nav-backdrop" aria-hidden="true"></div>
+
+    <div class="twostep-wrap">
+      <div class="twostep-width">
+        <div class="twostep-bar">
+          <div class="twostep-back">
+            <div class="twostep-backBg"></div>
+          </div>
+
+          <!-- Top Row: Logo | BOOK A CALL | Hamburger -->
+          <div class="twostep-top">
+            <!-- Brand Logo (3D Perspective Flip between Word & Mark on scroll) -->
+            <a href="#top" class="twostep-logo" aria-label="crojungle home">
+              <span class="twostep-logoWord">
+                <img src="assets/hero/logo-word.svg" alt="crojungle" class="twostep-logoSvg">
+              </span>
+              <span class="twostep-logoMark" aria-hidden="true">
+                <img src="assets/hero/cro-mark.svg" alt="" class="twostep-logoMarkSvg">
+              </span>
+            </a>
+
+            <!-- Right Controls -->
+            <div class="twostep-actions">
+              <a href="#contact" class="twostep-barCta" data-text="BOOK A CALL">
+                <span class="twostep-barCtaInner">
+                  <span class="twostep-barCtaBg"></span>
+                  <span class="twostep-barCtaDefault">
+                    <span class="twostep-barCtaDefaultBg"></span>
+                    <span class="twostep-barCtaDefaultText">BOOK A CALL</span>
+                  </span>
+                  <span class="twostep-barCtaHover" data-text="BOOK A CALL"></span>
+                </span>
+              </a>
+
+              <!-- Hamburger / Close Toggle Button -->
+              <button class="twostep-toggle" id="nav-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="twostep-toggleBar"></span>
+                <span class="twostep-toggleBar"></span>
+              </button>
+            </div>
+          </div><!-- /twostep-top -->
+
+          <div class="twostep-topLine" aria-hidden="true"></div>
+
+          <!-- Expanded Dropdown Menu (Matches User Screenshot 2) -->
+          <div class="twostep-bottom" id="nav-dropdown">
+            <div class="twostep-bottomOverflow">
+              <div class="twostep-bottomInner">
+                <div class="twostep-bottomRow">
+                  
+                  <!-- Left: Links Column -->
+                  <div class="twostep-bottomCol">
+                    <div class="twostep-info">
+                      <ul class="twostep-ul">
+                        <li class="twostep-li">
+                          <a href="#top" class="twostep-link">
+                            <span class="twostep-linkSpan">HOME</span>
+                          </a>
+                        </li>
+                        <li class="twostep-li">
+                          <a href="#services" class="twostep-link">
+                            <span class="twostep-linkSpan">SERVICES</span>
+                            <span class="nav-pill-badge">DFY</span>
+                            <span class="nav-arr">&rsaquo;</span>
+                          </a>
+                        </li>
+                        <li class="twostep-li">
+                          <a href="#solution" class="twostep-link">
+                            <span class="twostep-linkSpan">SOLUTION</span>
+                            <span class="nav-pill-badge">DIY</span>
+                            <span class="nav-arr">&rsaquo;</span>
+                          </a>
+                        </li>
+                        <li class="twostep-li">
+                          <a href="#case-studies" class="twostep-link">
+                            <span class="twostep-linkSpan">CASE STUDIES</span>
+                          </a>
+                        </li>
+                        <li class="twostep-li">
+                          <a href="#resources" class="twostep-link">
+                            <span class="twostep-linkSpan">RESOURCES</span>
+                          </a>
+                        </li>
+                      </ul>
+
+                      <div class="twostep-small">
+                        <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link">Instagram</a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-link">LinkedIn</a>
+                        <a href="https://x.com" target="_blank" rel="noopener" class="social-link">X / Twitter</a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Right: Brand OS Preview Card -->
+                  <div class="twostep-bottomCol">
+                    <aside class="menu-product-card">
+                      <div class="product-badge-row">
+                        <span class="product-eyebrow">A NEW AI PRODUCT FROM <strong>CROJUNGLE</strong></span>
+                        <a href="#brand-os" class="product-learn-btn">
+                          <span>Learn More</span>
+                          <span class="arr">&rarr;</span>
+                        </a>
+                      </div>
+
+                      <div class="product-title-row">
+                        <h3 class="product-name">Brand <span>OS</span></h3>
+                        <p class="product-tagline">Create &bull; Convert &bull; Roar</p>
+                      </div>
+
+                      <div class="preview-mockup">
+                        <div class="mockup-header">
+                          <span class="mock-dot"></span>
+                          <span class="mock-pill">PILLPACK</span>
+                        </div>
+                        <div class="mockup-content">
+                          <div class="mockup-colors">
+                            <span style="background: #e28743"></span>
+                            <span style="background: #0284c7"></span>
+                            <span style="background: #38bdf8"></span>
+                          </div>
+                          <div class="mockup-ai-btn">
+                            <span class="ai-sparkle">&#10024;</span>
+                            <span>Generate AI Logo</span>
+                          </div>
+                        </div>
+                      </div>
+                    </aside>
+                  </div>
+
+                </div><!-- /twostep-bottomRow -->
+              </div>
+            </div>
+          </div><!-- /twostep-bottom -->
+
+        </div><!-- /twostep-bar -->
+      </div>
+    </div>
+  </nav><!-- /twostep-nav -->
+
+
+  <!-- =========================================================================
+       PINNED SCROLLYTELLING HERO SECTION (300vh Scroll Track)
+       ========================================================================= -->
+  <section class="hero-hero" id="hero-track">
+    <div class="hero-stage" id="hero-stage">
+
+      <!-- Viewport Card (95% width, max 1900px, 35px border radius) -->
+      <div class="hero-card" id="top">
+
+        <!-- Background Video & Canvas -->
+        <video id="hero-bg-video" class="hero-bg-video" src="assets/hero-video.mp4" autoplay loop muted playsinline preload="auto"></video>
+        <canvas id="hero-canvas" class="hero-canvas" aria-label="3D Scrollytelling Sequence"></canvas>
+        <div class="hero-vignette" aria-hidden="true"></div>
+
+        <!-- The Exact SVG Notch Cutout (Union.svg) sitting flush at the top -->
+        <img src="assets/hero/union.svg" alt="" class="hero-notch" aria-hidden="true">
+
+        <!-- ===================================================================
+             CONTENT OVERLAYS (Phase 1 Hero & Phase 2 Impact)
+             =================================================================== -->
+        <div class="hero-content">
+
+          <!-- PHASE 1: INITIAL HERO STATE -->
+          <div class="overlay-phase phase-hero" id="phase-hero">
+
+            <!-- 3 Laurel Badges (Top-Left) -->
+            <div class="hero-badges" aria-label="Awards">
+              <div class="hero-badge">
+                <img src="assets/hero/laurel-l1.svg" class="hero-laurel" alt="" aria-hidden="true">
+                <span class="hero-badgeText">
+                  <em>2023</em>AWWWARDS<br>HONORS
+                </span>
+                <img src="assets/hero/laurel-l1.svg" class="hero-laurel hero-laurelFlip" alt="" aria-hidden="true">
+              </div>
+
+              <div class="hero-badge">
+                <img src="assets/hero/laurel-l2.svg" class="hero-laurel" alt="" aria-hidden="true">
+                <span class="hero-badgeText">
+                  <em>2024</em>ONEPAGELOVE<br>AWARD
+                </span>
+                <img src="assets/hero/laurel-l2.svg" class="hero-laurel hero-laurelFlip" alt="" aria-hidden="true">
+              </div>
+
+              <div class="hero-badge">
+                <img src="assets/hero/laurel-l3.svg" class="hero-laurel" alt="" aria-hidden="true">
+                <span class="hero-badgeText">
+                  <em>2025</em>EMERGING<br>AGENCY
+                </span>
+                <img src="assets/hero/laurel-l3.svg" class="hero-laurel hero-laurelFlip" alt="" aria-hidden="true">
+              </div>
+            </div>
+
+            <!-- Giant Headline with Lime Underline -->
+            <h1 class="hero-headline">
+              <span class="hero-line">
+                <span class="hero-fill">
+                  BE THE 
+                  <span class="hero-king">
+                    KING
+                    <!-- Exact Lime Marker Underline -->
+                    <span class="hero-underlineWrap" aria-hidden="true">
+                      <svg class="hero-underline" viewBox="0 0 310 40" fill="none" preserveAspectRatio="none">
+                        <defs>
+                          <linearGradient id="kingUnderline" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0" stop-color="#c7f545"/>
+                            <stop offset="0.6" stop-color="#c7f545"/>
+                            <stop offset="1" stop-color="#748f28"/>
+                          </linearGradient>
+                        </defs>
+                        <path d="M17.0039 32.6826C32.2307 32.8412 47.4552 32.8277 62.676 32.8118C67.3044 32.807 96.546 33.0555 104.728 32.0775C113.615 31.0152 104.516 28.3028 102.022 27.2826C89.9573 22.3465 77.3751 19.0254 65.0451 15.0552C57.8987 12.7542 37.2813 8.49399 44.2314 6.10216C50.9667 3.78422 64.2873 5.81914 70.4249 5.96641C105.866 6.81677 141.306 7.58809 176.75 8.59886C217.874 9.77162 258.906 11.0553 300 14.4892 L313.5 15.6" stroke="url(#kingUnderline)" stroke-width="12" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                  </span><span class="king-period">.</span>
+                </span>
+              </span>
+              <span class="hero-line"><span class="hero-fill">IN YOUR DIGITAL</span></span>
+              <span class="hero-line"><span class="hero-fill">JUNGLE.</span></span>
+            </h1>
+
+            <!-- Floating Video Card (Bottom-Right) -->
+            <aside class="hero-videoWrap" aria-label="What's New">
+              <div class="hero-videoHead">
+                <span class="hero-dot" aria-hidden="true"></span>
+                <span>WHAT'S NEW?</span>
+              </div>
+              <div class="hero-videoCard">
+                <div class="hero-videoOverlay"></div>
+                <div class="hero-videoLabel">
+                  <span class="card-logo-mini">crojungle</span>
+                  <strong>UNLEASHING THE<br>NEW JUNGLE</strong>
+                </div>
+                <a href="#video-reel" class="hero-watchBtn">
+                  <span class="hero-play" aria-hidden="true"></span>
+                  <span>WATCH NOW</span>
+                </a>
+              </div>
+            </aside>
+
+          </div><!-- /phase-hero -->
+
+
+          <!-- PHASE 2: SCROLL-REVEALED IMPACT STATEMENT (Locked in Center) -->
+          <div class="hero-centerText" id="phase-impact">
+            <h2 class="hero-centerHeadline">
+              EVERY BRAND ENTERS THE <span class="hero-accent">JUNGLE.</span><br>
+              MOST BECOME LUNCH.
+            </h2>
+            <p class="hero-centerSub">
+              Right now a competitor with worse ideas and a bigger budget is eating your customers.
+              Rude. Our full-stack growth team fixes that. Loudly.
+            </p>
+          </div>
+
+        </div><!-- /hero-content -->
+
+        <!-- Bottom Linear Progress Bar -->
+        <div class="stage-progress-bar" aria-hidden="true">
+          <div class="stage-progress-fill" id="progress-indicator"></div>
+        </div>
+
+      </div><!-- /hero-card -->
+    </div><!-- /hero-stage -->
+  </section><!-- /hero-hero -->
+
+  <script src="app.js"></script>
+</body>
+</html>

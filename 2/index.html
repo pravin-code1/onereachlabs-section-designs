@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attitude & Rules Pinned Horizontal Scroll — OneReach Labs</title>
+  
+  <!-- Google Fonts: Space Grotesk & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Ambient Top Header (OneReach Labs Brand) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-logo" aria-label="OneReach Labs">
+        <span class="logo-mark">b</span>
+        <span class="brand-text">ONEREACH<span>LABS</span></span>
+      </div>
+      <div class="header-links">
+        <a href="#rules-track" class="header-link">VIEW ALL WORK</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Top Placeholder Hero (Context before pinning) -->
+    <section class="spacer-section spacer-top">
+      <div class="spacer-content">
+        <p class="section-label">FEATURED INTERACTION</p>
+        <h1 class="spacer-title">Horizontal Scroll Pin Showcase</h1>
+        <p class="spacer-sub">Scroll down to enter the pinned horizontal rules experience</p>
+        <div class="scroll-indicator">
+          <span>Scroll to explore</span>
+          <div class="scroll-arrow">↓</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pinned Horizontal Scroll Section -->
+    <section class="pinned-section-wrapper" id="rules-track">
+      <div class="pinned-sticky-container">
+        
+        <!-- Repeating Hexagonal / Honeycomb Mesh Background -->
+        <div class="hex-grid-bg" aria-hidden="true"></div>
+
+        <!-- Top Right Equalizer / Controls Icon -->
+        <div class="equalizer-widget" aria-hidden="true">
+          <span class="eq-bar eq-bar-1"></span>
+          <span class="eq-bar eq-bar-2"></span>
+          <span class="eq-bar eq-bar-3"></span>
+        </div>
+
+        <!-- Giant Typography Layers ("attitude") with Individual Letter Spans -->
+        <div class="giant-word-container" aria-hidden="true">
+          <!-- Base Dark Layer with individual staggered letters -->
+          <div class="giant-word giant-word-base" id="word-base">
+            <span class="char-span" style="--char-i: 0;">a</span>
+            <span class="char-span" style="--char-i: 1;">t</span>
+            <span class="char-span" style="--char-i: 2;">t</span>
+            <span class="char-span" style="--char-i: 3;">i</span>
+            <span class="char-span" style="--char-i: 4;">t</span>
+            <span class="char-span" style="--char-i: 5;">u</span>
+            <span class="char-span" style="--char-i: 6;">d</span>
+            <span class="char-span" style="--char-i: 7;">e</span>
+          </div>
+          <!-- Dynamic Coral / Red Accent Fill Layer (reveals with scroll) -->
+          <div class="giant-word giant-word-reveal" id="word-reveal">
+            <span class="char-span" style="--char-i: 0;">a</span>
+            <span class="char-span" style="--char-i: 1;">t</span>
+            <span class="char-span" style="--char-i: 2;">t</span>
+            <span class="char-span" style="--char-i: 3;">i</span>
+            <span class="char-span" style="--char-i: 4;">t</span>
+            <span class="char-span" style="--char-i: 5;">u</span>
+            <span class="char-span" style="--char-i: 6;">d</span>
+            <span class="char-span" style="--char-i: 7;">e</span>
+          </div>
+        </div>
+
+        <!-- Horizontal Sliding Track of Staggered Cards -->
+        <div class="horizontal-track" id="horizontal-track">
+          
+          <!-- Card 1 -->
+          <article class="rule-card card-pos-1">
+            <div class="card-inner">
+              <div class="card-badge">
+                <span class="badge-dot"></span>
+                <span class="badge-text">RULE NO.1</span>
+              </div>
+              <h2 class="card-title">DISCIPLINE</h2>
+              <p class="card-desc">
+                At our core, we are a team of disciplined professionals who are passionate about our craft. Our process is thorough, ensuring that we create work that is not only buzzworthy, but also surpasses your expectations.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="rule-card card-pos-2">
+            <div class="card-inner">
+              <div class="card-badge">
+                <span class="badge-dot"></span>
+                <span class="badge-text">RULE NO.2</span>
+              </div>
+              <h2 class="card-title">TRUST</h2>
+              <p class="card-desc">
+                Trust is essential in our client relationships. As experts in our field, we always strive to make the best decisions for your brand. We kindly ask you to place your trust in our process and unwavering dedication to your success.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="rule-card card-pos-3">
+            <div class="card-inner">
+              <div class="card-badge">
+                <span class="badge-dot"></span>
+                <span class="badge-text">RULE NO.3</span>
+              </div>
+              <h2 class="card-title">PASSION</h2>
+              <p class="card-desc">
+                Our passion for what we do is evident in what we create. We pour all of our creativity and expertise into each project, ensuring that the end result is a unique and valuable website that exceeds your expectations.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="rule-card card-pos-4">
+            <div class="card-inner">
+              <div class="card-badge">
+                <span class="badge-dot"></span>
+                <span class="badge-text">RULE NO.4</span>
+              </div>
+              <h2 class="card-title">DEVOTION</h2>
+              <p class="card-desc">
+                We are devoted to our clients and to delivering our best work. Our commitment to perfection means that we won't stop until you are raving about us to everyone you know.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="rule-card card-pos-5">
+            <div class="card-inner">
+              <div class="card-badge">
+                <span class="badge-dot"></span>
+                <span class="badge-text">RULE NO.5</span>
+              </div>
+              <h2 class="card-title">PROMISE</h2>
+              <p class="card-desc">
+                We understand that redesigning your entire brand or website can be a daunting change. Our promise to you is that we will always strive to make you happy and satisfied with our work.
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Floating Corner Action Button (FAB) -->
+        <button class="fab-contact" aria-label="Open contact messenger">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+          </svg>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- Outro Section (Smooth exit back into normal vertical scroll) -->
+    <section class="spacer-section spacer-bottom">
+      <div class="spacer-content">
+        <p class="section-label">CONNECTED REVENUE ENGINE</p>
+        <h2 class="spacer-title">End of Rules Showcase</h2>
+        <p class="spacer-sub">Ready to deploy into OneReach Labs live system.</p>
+        <a href="#rules-track" class="replay-btn">Back to Section Top ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

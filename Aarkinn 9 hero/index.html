@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AARK Innovations — Enterprise Systems That Run Your Business</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+  <!-- Header / Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <!-- Brand Logo -->
+      <a href="index.html" class="brand-logo" aria-label="AARK Innovations Home">
+        <div class="logo-mark">
+          <img src="assets/aarkin-logo.png" alt="AARK Innovations Logo" class="brand-logo-img">
+        </div>
+        <div class="brand-text-group">
+          <span class="logo-text">AARK</span>
+          <span class="logo-subtext">Innovations</span>
+        </div>
+      </a>
+
+      <!-- Center Navigation Links -->
+      <nav class="nav-menu">
+        <div class="nav-item has-dropdown">
+          <a href="services.html#oracle" class="nav-link">Practices <span class="chevron">▾</span></a>
+          <div class="dropdown-menu">
+            <a href="services.html#oracle" class="dropdown-item">Oracle Fusion & ERP</a>
+            <a href="services.html#lakehouse" class="dropdown-item">Cloud & Data Lakehouse</a>
+            <a href="services.html#ai" class="dropdown-item">Applied AI & Automation</a>
+            <a href="services.html#revops" class="dropdown-item">Revenue Operations</a>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <a href="services.html#lakehouse" class="nav-link">Platforms <span class="chevron">▾</span></a>
+          <div class="dropdown-menu">
+            <a href="services.html#lakehouse" class="dropdown-item">Snowflake & Databricks</a>
+            <a href="services.html#lakehouse" class="dropdown-item">AWS & Microsoft Azure</a>
+            <a href="services.html#revops" class="dropdown-item">Salesforce & CRM 360</a>
+          </div>
+        </div>
+
+        <div class="nav-item has-dropdown">
+          <a href="services.html#comparison" class="nav-link">Why Us <span class="chevron">▾</span></a>
+          <div class="dropdown-menu">
+            <a href="services.html#comparison" class="dropdown-item">100% Senior Architects</a>
+            <a href="services.html#comparison" class="dropdown-item">14-Day Production Iterations</a>
+            <a href="services.html#comparison" class="dropdown-item">Measurable ROI Guarantee</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="services.html" class="nav-link subpage-badge">Services Subpage ☀️</a>
+        </div>
+      </nav>
+
+      <!-- Right Action Items -->
+      <div class="nav-actions">
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Light/Dark Theme">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-text">Light Mode</span>
+        </button>
+
+        <a href="services.html" class="nav-login">Services Page</a>
+        <a href="services.html#contact" class="btn btn-pill-white">Book a Session</a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="mobile-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="hero-wrapper">
+    <!-- Streamline Canvas for Aarkin "A" Logo and Flowing Tech Stream -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Global Full-Width Stream Track (Allows 3D Tech Badges to Travel Across to the VERY END of the line) -->
+    <div class="global-stream-track" id="ticker-track"></div>
+
+    <!-- Hero Content Overlay -->
+    <div class="hero-container">
+      <!-- Left Visual Spacer (aligns with Aarkin Logo) -->
+      <div class="hero-visual-slot"></div>
+
+      <!-- Right Content Column -->
+      <div class="hero-content">
+        <!-- Eyebrow Pill -->
+        <div class="hero-eyebrow">
+          <span class="eyebrow-pulse"></span>
+          <span>Senior Delivery Team · Mid-Market & Enterprise Architecture</span>
+        </div>
+
+        <h1 class="hero-title">
+          Enterprise Systems That Run Your Business,<br>
+          <span class="title-sub">Not the Other Way Around.</span>
+        </h1>
+
+        <!-- Alignment anchor for the horizontal beam -->
+        <div class="stream-line-container" id="stream-container"></div>
+
+        <!-- Description Paragraph -->
+        <p class="hero-description">
+          AARK Innovations is the premier technical consulting partner for mid-market and enterprise organizations. We eliminate the costly operational friction between your core <strong>Oracle ERP systems</strong>, <strong>modern cloud data platforms</strong> (Snowflake, Databricks, AWS, Azure), and <strong>applied AI workflows</strong>.
+        </p>
+
+        <!-- CTA Action Buttons -->
+        <div class="hero-ctas">
+          <a href="services.html#contact" class="btn btn-pill-white">Schedule a Working Session</a>
+          <a href="services.html" class="btn btn-pill-outline">Explore Practices (Deep-Dive)</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pre-baked Offline Aarkin Logo Vector Coordinates (Works offline on file:///) -->
+  <script src="assets/aarkin_points.js"></script>
+  <!-- Application Script -->
+  <script src="main.js"></script>
+</body>
+</html>

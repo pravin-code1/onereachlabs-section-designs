@@ -1,0 +1,807 @@
+/* ==========================================================================
+   AARK INNOVATIONS & ONEREACH LABS — SERVICES SECTION SHOWCASE
+   Font Family: 'Endcap Grotesk', Hanken, Arial, sans-serif
+   Architecture: OneReach Labs Component Framework
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. FONT DEFINITIONS
+   -------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700;800&display=swap');
+
+@font-face {
+  font-family: 'Endcap Grotesk';
+  src: url('assets/fonts/hanken-grotesk-variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Hanken';
+  src: url('assets/fonts/hanken-grotesk-normal-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Hanken';
+  src: url('assets/fonts/hanken-grotesk-normal-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Hanken';
+  src: url('assets/fonts/hanken-grotesk-normal-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+   2. DESIGN TOKENS (OneReach Labs + Endcap Grotesk Studio System)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Typography */
+  --font-display: 'Endcap Grotesk', 'Hanken Grotesk', Hanken, Arial, sans-serif;
+  --font-body: 'Hanken Grotesk', Hanken, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  /* Endcap Warm Studio Palette (Default) */
+  --bg-page: #f8f7f3;
+  --paper: #f8f7f3;
+  --ink: #202220;
+  --muted: #656963;
+  --line: #dcded7;
+  --line-strong: #202220;
+  --acid: #dce87a;         /* Signature highlight yellow */
+  --acid-hover: #eaf369;   /* Bright hover pop */
+  --blue: #1e3db4;
+  --blue-light: #e6ebfb;
+  --card-bg: #ffffff;
+  --tag-bg: rgba(0, 0, 0, 0.05);
+
+  /* Animation Timings & Physics */
+  --mo-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --mo-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-fast: 0.18s ease;
+  --transition-normal: 0.28s var(--mo-ease);
+
+  /* Layout */
+  --shell: 1320px;
+  --header-height: 72px;
+}
+
+/* OneReach Labs Dark Mode Variant */
+[data-theme="dark"] {
+  --bg-page: #0a1638;
+  --paper: #0f1d47;
+  --ink: #ffffff;
+  --muted: #b4c0e0;
+  --line: #22336a;
+  --line-strong: #8fa6ff;
+  --acid: #f08a2e;         /* OneReach Inbound Coral / Gold Accent */
+  --acid-hover: #ff9e47;
+  --card-bg: #111f4a;
+  --tag-bg: rgba(143, 166, 255, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   3. BASE & RESET
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   4. LAYOUT CONTAINERS & SHELL
+   -------------------------------------------------------------------------- */
+.shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. TOP AMBIENT NAVIGATION (OneReach Labs Integration)
+   -------------------------------------------------------------------------- */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(248, 247, 243, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+[data-theme="dark"] .site-nav {
+  background: rgba(10, 22, 56, 0.92);
+}
+
+.site-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+}
+
+.site-nav__logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.15rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.site-nav__logo span {
+  color: var(--acid);
+}
+
+[data-theme="dark"] .site-nav__logo span {
+  color: var(--acid);
+}
+
+.site-nav__controls {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.site-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  list-style: none;
+}
+
+.site-nav__link {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  transition: opacity 0.2s ease;
+}
+
+.site-nav__link:hover {
+  opacity: 0.7;
+}
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border-radius: 9999px;
+  background: var(--ink);
+  color: var(--paper);
+  transition: transform 0.2s var(--mo-spring), background 0.2s ease, color 0.2s ease;
+}
+
+.btn-pill:hover {
+  transform: scale(1.04);
+}
+
+[data-theme="dark"] .btn-pill {
+  background: #ffffff;
+  color: #0a1638;
+}
+
+/* Utility Toggles in Header */
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: transparent;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.toggle-btn:hover {
+  background: var(--tag-bg);
+  border-color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   6. SERVICES SECTION (Exact 1:1 Implementation from Video & Live Code)
+   -------------------------------------------------------------------------- */
+.re-services {
+  padding-block: clamp(3.5rem, 6vw, 6.875rem);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1100px;
+}
+
+/* Section Header (3 Columns: Eyebrow | Huge H2 Title | Subtext) */
+.re-section-head {
+  display: grid;
+  grid-template-columns: 0.45fr 1.35fr 0.85fr;
+  align-items: start;
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
+}
+
+.re-section-head .eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 0.75rem;
+}
+
+.re-section-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 5.8vw, 5.75rem);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 0.94;
+  color: var(--ink);
+  margin: 0;
+}
+
+.re-section-head > p:last-child {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.05vw, 1.0625rem);
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 42ch;
+  padding-top: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   7. SERVICES LIST & ROWS
+   -------------------------------------------------------------------------- */
+.re-service-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.re-service {
+  position: relative;
+  display: grid;
+  grid-template-columns: 60px 1.35fr 150px 1fr 50px;
+  gap: clamp(1.25rem, 2.2vw, 2.25rem);
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-block: clamp(1.85rem, 2.6vw, 2.5rem);
+  padding-inline: 0;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  transition: padding 0.28s var(--mo-ease), background-color 0.24s ease, border-color 0.24s ease;
+}
+
+.re-service:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+/* Row Hover State: Signature Yellow Fill + Padding expansion */
+.re-service:hover,
+.re-service:focus-visible {
+  background-color: var(--acid);
+  padding-inline: clamp(1rem, 2vw, 1.75rem);
+  border-color: transparent;
+  outline: none;
+}
+
+[data-theme="dark"] .re-service:hover,
+[data-theme="dark"] .re-service:focus-visible {
+  background-color: #1a2c68;
+  border-color: transparent;
+}
+
+/* Row Index Number */
+.re-index {
+  font-family: var(--font-display);
+  font-size: clamp(0.875rem, 1vw, 1rem);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  align-self: center;
+}
+
+/* Row Service Title */
+.re-service h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.2vw, 3.125rem);
+  font-weight: 750;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  color: var(--ink);
+  max-width: 15ch;
+  transition: transform 0.24s var(--mo-ease);
+}
+
+.re-service:hover h3 {
+  transform: translateX(4px);
+}
+
+/* Row Description */
+.re-service p {
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 0.95vw, 0.95rem);
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 44ch;
+  transition: color 0.2s ease;
+}
+
+.re-service:hover p {
+  color: var(--ink);
+}
+
+/* Row Diagonal Arrow */
+.re-service-arrow {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  transition: transform 0.28s var(--mo-spring);
+}
+
+.re-service-arrow svg {
+  width: clamp(24px, 2vw, 31px);
+  height: clamp(24px, 2vw, 31px);
+}
+
+.re-service:hover .re-service-arrow {
+  transform: translate(5px, -5px) scale(1.1);
+}
+
+/* --------------------------------------------------------------------------
+   8. VECTOR ILLUSTRATIONS (SVG) & MICRO-INTERACTION ENGINE
+   -------------------------------------------------------------------------- */
+.mo-icon {
+  display: block;
+  width: 150px;
+  align-self: center;
+  justify-self: center;
+  transition: transform 0.65s var(--mo-spring);
+  transform-origin: center center;
+}
+
+.mo-icon svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Base Line & Frame Art Styles */
+.mo-icon .mo-i-frame,
+.mo-icon .mo-i-card {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2;
+  transition: fill 0.25s ease;
+}
+
+.mo-icon .mo-i-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.mo-icon .mo-i-dot {
+  fill: var(--ink);
+}
+
+.mo-icon .mo-acc {
+  fill: var(--acid);
+  transition: fill 0.25s ease;
+}
+
+.mo-icon .mo-i-stroke {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.mo-icon .mo-i-hole {
+  fill: var(--ink);
+}
+
+.mo-icon .mo-i-mark {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.mo-icon .mo-i-win {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.mo-icon .mo-i-ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mo-icon .mo-i-pointer {
+  fill: var(--ink);
+  stroke: var(--paper);
+  stroke-width: 1.2;
+  transform: translate(118px, 88px);
+}
+
+.mo-icon .mo-i-panel {
+  transform-box: fill-box;
+}
+
+.mo-i-left {
+  transform-origin: 100% 50%;
+}
+
+.mo-i-right {
+  transform-origin: 0% 50%;
+}
+
+/* Interactive Hover Reactions on SVGs */
+.re-service:hover .mo-icon {
+  transform: rotate(-3deg) scale(1.08);
+}
+
+/* Invert accent to white on yellow row hover */
+.re-service:hover .mo-icon .mo-acc {
+  fill: #ffffff;
+}
+
+.re-service:hover .mo-icon .mo-i-frame,
+.re-service:hover .mo-icon .mo-i-card {
+  fill: #fbfaf5;
+}
+
+[data-theme="dark"] .re-service:hover .mo-icon .mo-acc {
+  fill: var(--acid);
+}
+
+[data-theme="dark"] .re-service:hover .mo-icon .mo-i-frame,
+[data-theme="dark"] .re-service:hover .mo-icon .mo-i-card {
+  fill: #0f1d47;
+}
+
+/* --------------------------------------------------------------------------
+   9. SVG ANIMATION SEQUENCES (KEYFRAMES)
+   -------------------------------------------------------------------------- */
+/* Icon 1: Browser feed scroll & clicking pointer */
+.mo-i-scroll {
+  animation: mo-feed 5s var(--mo-ease) infinite;
+}
+
+.mo-i-pointer {
+  animation: mo-point 5s var(--mo-ease) infinite;
+}
+
+@keyframes mo-feed {
+  0%, 18% { transform: none; }
+  50%, 68% { transform: translateY(-38px); }
+  100% { transform: translateY(-76px); }
+}
+
+@keyframes mo-point {
+  0%, 10% { transform: translate(118px, 88px); }
+  35%, 45% { transform: translate(78px, 56px) scale(0.9); }
+  50% { transform: translate(78px, 56px); }
+  80%, 100% { transform: translate(118px, 88px); }
+}
+
+/* Icon 2 & 3: Window Lights & Sequential Pulsing */
+.mo-i-win {
+  animation: mo-light 2.4s var(--w, 0s) steps(1) infinite;
+}
+
+@keyframes mo-light {
+  0% { fill: var(--paper); }
+  50% { fill: var(--acid); }
+}
+
+/* Icon 3: Real Estate Pin bounce & Radar rings */
+.mo-i-pin {
+  animation: mo-bounce 1.8s var(--mo-ease) infinite;
+}
+
+.mo-i-ring {
+  animation: mo-ping 1.8s ease-out infinite;
+}
+
+.mo-i-ring-b {
+  animation-delay: 0.9s;
+}
+
+@keyframes mo-bounce {
+  0%, 100% { transform: none; }
+  45% { transform: translateY(-9px); }
+}
+
+@keyframes mo-ping {
+  0% { opacity: 0.7; transform: scale(0.35); }
+  100% { opacity: 0; transform: scale(1.15); }
+}
+
+/* Icon 4: Branding Mark draw animation */
+.mo-i-mark {
+  stroke-dasharray: 60;
+  animation: mo-ink 4.2s var(--mo-ease) infinite;
+}
+
+@keyframes mo-ink {
+  0%, 55% { stroke-dashoffset: 60; }
+  85%, 100% { stroke-dashoffset: 0; }
+}
+
+/* Icon 5: Brochure 3D folding panels */
+.mo-i-left {
+  animation: mo-fold-l 4.2s var(--mo-ease) infinite;
+}
+
+.mo-i-right {
+  animation: mo-fold-r 4.2s var(--mo-ease) infinite;
+}
+
+@keyframes mo-fold-l {
+  0%, 12%, 88%, 100% { transform: none; }
+  40%, 60% { transform: scaleX(0.08) skewY(8deg); }
+}
+
+@keyframes mo-fold-r {
+  0%, 12%, 88%, 100% { transform: none; }
+  40%, 60% { transform: scaleX(0.08) skewY(-8deg); }
+}
+
+/* Accelerate SVG animations on hover for energetic responsiveness */
+.re-service:hover .mo-icon * {
+  animation-duration: 1.4s;
+}
+
+.re-service:hover .mo-i-left,
+.re-service:hover .mo-i-right,
+.re-service:hover .mo-i-mark,
+.re-service:hover .mo-i-scroll,
+.re-service:hover .mo-i-pointer {
+  animation-duration: 2.4s;
+}
+
+/* --------------------------------------------------------------------------
+   10. BOTTOM SUB-FOOTNOTE / ANCILLARY LINKS
+   -------------------------------------------------------------------------- */
+.re-service-more {
+  max-width: 860px;
+  margin-top: 2.25rem;
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 1vw, 0.95rem);
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.re-service-more a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.re-service-more a:hover {
+  color: #3b500e;
+}
+
+[data-theme="dark"] .re-service-more a:hover {
+  color: var(--acid);
+}
+
+/* --------------------------------------------------------------------------
+   11. CONTROLS BAR (Interactive Mode Switcher for Aark Innovations)
+   -------------------------------------------------------------------------- */
+.demo-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 1.25rem;
+  margin-bottom: 2.5rem;
+  background: var(--tag-bg);
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.demo-toolbar__group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.demo-chip {
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  transition: all 0.2s ease;
+}
+
+.demo-chip.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+[data-theme="dark"] .demo-chip.active {
+  background: #ffffff;
+  color: #0a1638;
+}
+
+/* --------------------------------------------------------------------------
+   12. RESPONSIVE BREAKPOINTS (Fluid Multi-Device Support)
+   -------------------------------------------------------------------------- */
+/* Large Tablet / Small Desktop */
+@media (max-width: 1080px) {
+  .re-section-head {
+    grid-template-columns: 0.4fr 1.3fr 0.75fr;
+    gap: 1.5rem;
+  }
+  .re-service {
+    grid-template-columns: 45px 1.2fr 130px 1fr 40px;
+    gap: 1.5rem;
+  }
+  .mo-icon {
+    width: 130px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 860px) {
+  .re-section-head {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+  .re-section-head .eyebrow {
+    padding-top: 0;
+  }
+  .re-service {
+    grid-template-columns: 35px 1.2fr 110px 1fr 30px;
+    gap: 1.25rem;
+    padding-block: 2rem;
+  }
+  .re-service h3 {
+    font-size: 2rem;
+  }
+  .mo-icon {
+    width: 110px;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 640px) {
+  .site-nav__links {
+    display: none;
+  }
+  .re-services {
+    padding-block: 3.5rem;
+  }
+  .re-section-head h2 {
+    font-size: 3rem;
+  }
+  /* On mobile stack: Index + Title in row 1, Arrow in row 1 right, Description & Icon below */
+  .re-service {
+    grid-template-columns: 28px 1fr 28px;
+    grid-template-areas:
+      "idx title arrow"
+      ".   desc  ."
+      ".   icon  .";
+    gap: 0.75rem 1rem;
+    padding-block: 1.75rem;
+  }
+
+  .re-index {
+    grid-area: idx;
+    align-self: start;
+    padding-top: 0.25rem;
+  }
+
+  .re-service h3 {
+    grid-area: title;
+    font-size: 1.65rem;
+  }
+
+  .re-service-arrow {
+    grid-area: arrow;
+    align-self: start;
+    padding-top: 0.35rem;
+  }
+
+  .re-service p {
+    grid-area: desc;
+    font-size: 0.875rem;
+  }
+
+  .mo-icon {
+    grid-area: icon;
+    width: 120px;
+    justify-self: start;
+    margin-top: 0.5rem;
+  }
+
+  .re-service:hover {
+    padding-inline: 0.75rem;
+  }
+}

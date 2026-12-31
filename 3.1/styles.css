@@ -1,0 +1,782 @@
+/* =========================================================================
+   AARK INNOVATIONS &mdash; ENTERPRISE SYSTEMS DESIGN SYSTEM
+   Theme: Light Corporate Theme with Royal Blue (#1e40af)
+   Font Stack: 'Endcap Grotesk', 'Hanken Grotesk', Hanken, Arial, sans-serif
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..900;1,300..900&display=swap');
+
+/* --- Brand Tokens & Color Palette --- */
+:root {
+  /* Main Theme Color: #1e40af (Royal Blue) */
+  --color-primary: #1e40af;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-light: #3b82f6;
+  --color-primary-dark: #172554;
+  --color-primary-soft: rgba(30, 64, 175, 0.08);
+  --color-primary-glow: rgba(30, 64, 175, 0.25);
+
+  /* Light Theme Surfaces & Backgrounds */
+  --color-outer-bg: #f1f5f9;          /* Crisp soft light slate outer bezel */
+  --color-card-bg: #ffffff;           /* Pure white inner hero card */
+  --color-card-border: rgba(30, 64, 175, 0.12);
+  --color-card-surface: #f8fafc;       /* Metric card background */
+  --color-card-surface-border: rgba(30, 64, 175, 0.15);
+
+  /* Navigation Colors */
+  --color-nav-bg: #ffffff;
+  --color-nav-border: rgba(30, 64, 175, 0.16);
+  --color-nav-shadow: rgba(15, 23, 42, 0.08);
+
+  /* Text Colors */
+  --color-text-main: #0f172a;         /* Deep slate-900 headline */
+  --color-text-muted: #334155;        /* Slate-700 body text */
+  --color-text-subtle: #64748b;       /* Slate-500 microcopy */
+
+  /* Accent & Highlight Colors */
+  --color-accent: #1e40af;
+  --color-accent-light: #60a5fa;
+
+  /* Typography */
+  --font-family: 'Endcap Grotesk', 'Hanken Grotesk', Hanken, Arial, sans-serif;
+  --font-headings: 'Endcap Grotesk', 'Hanken Grotesk', Hanken, Arial, sans-serif;
+  --font-body: 'Endcap Grotesk', 'Hanken Grotesk', Hanken, Arial, sans-serif;
+
+  /* Animation Easing */
+  --ease-cubic: cubic-bezier(0.625, 0.05, 0, 1);
+  --ease-hover: cubic-bezier(0.675, 0.15, 0.1, 1);
+}
+
+/* --- Global Reset & Base Styles --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--color-outer-bg);
+  color: var(--color-text-main);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* =========================================================================
+   TWO-STEP NOTCH NAVIGATION COMPONENT (LIGHT THEME)
+   ========================================================================= */
+.twostep-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  font-size: clamp(13px, 1.05vw, 16px);
+}
+
+/* Backdrop Blur Overlay */
+.twostep-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: auto;
+  transition: opacity 0.35s var(--ease-cubic), visibility 0.35s var(--ease-cubic);
+  z-index: 1;
+}
+
+.twostep-nav[data-nav-status="active"] .twostep-bg {
+  opacity: 1;
+  visibility: visible;
+}
+
+.twostep-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  z-index: 2;
+}
+
+.twostep-width {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 56em;
+  padding-top: calc(clamp(20px, 2vw, 40px) - 10px);
+  padding-left: 1.25em;
+  padding-right: 1.25em;
+}
+
+.twostep-bar {
+  position: relative;
+  width: 100%;
+  max-width: 39em;
+  pointer-events: auto;
+  color: var(--color-text-main);
+  transition: max-width 0.45s var(--ease-cubic);
+}
+
+.twostep-nav[data-nav-status="active"] .twostep-bar {
+  max-width: 100%;
+}
+
+.twostep-back {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transition: all 0.35s var(--ease-cubic);
+}
+
+.twostep-nav[data-nav-status="active"] .twostep-back {
+  inset: -0.25em;
+}
+
+.twostep-backBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-nav-bg);
+  border-radius: 1.4em;
+  box-shadow: 0 12px 36px var(--color-nav-shadow), 0 0 0 1px var(--color-nav-border);
+}
+
+/* Top Bar: Logo | CTA | Toggle */
+.twostep-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 4.1em;
+  padding: 0.8em 1.25em;
+}
+
+/* Brand Logo */
+.twostep-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.twostep-logoWord {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+}
+
+.twostep-logoImg {
+  height: 2.3em;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(30, 64, 175, 0.25));
+}
+
+.twostep-logoTextGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.twostep-logoWordText {
+  font-family: var(--font-headings);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--color-text-main);
+  line-height: 1.1;
+}
+
+.twostep-logoTagline {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.twostep-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+}
+
+/* Header Action CTA Button */
+.twostep-barCta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-headings);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background-color: var(--color-primary);
+  border-radius: 999px;
+  padding: 0.8em 1.45em;
+  box-shadow: 0 4px 16px var(--color-primary-glow);
+  transition: all 0.25s var(--ease-hover);
+  white-space: nowrap;
+}
+
+.twostep-barCta:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(30, 64, 175, 0.45);
+}
+
+/* Hamburger / Close Toggle Button */
+.twostep-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 2.6em;
+  height: 2.6em;
+  border-radius: 0.85em;
+  background-color: rgba(30, 64, 175, 0.06);
+  border: 1px solid rgba(30, 64, 175, 0.15);
+  transition: all 0.25s var(--ease-hover);
+}
+
+.twostep-toggle:hover {
+  background-color: rgba(30, 64, 175, 0.12);
+  border-color: var(--color-primary);
+}
+
+.twostep-toggleBar {
+  display: block;
+  width: 1.15em;
+  height: 2px;
+  background-color: var(--color-text-main);
+  border-radius: 1px;
+  transition: transform 0.3s var(--ease-cubic), opacity 0.3s var(--ease-cubic);
+}
+
+.twostep-nav[data-nav-status="active"] .twostep-toggleBar:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+.twostep-nav[data-nav-status="active"] .twostep-toggleBar:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+.twostep-topLine {
+  position: absolute;
+  top: 4.1em;
+  left: 1.4em;
+  right: 1.4em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(30, 64, 175, 0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.twostep-nav[data-nav-status="active"] .twostep-topLine {
+  opacity: 1;
+}
+
+/* =========================================================================
+   DROPDOWN MENU EXPANSION (LIGHT THEME)
+   ========================================================================= */
+.twostep-bottom {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease-cubic);
+}
+
+.twostep-nav[data-nav-status="active"] .twostep-bottom {
+  grid-template-rows: 1fr;
+}
+
+.twostep-bottomOverflow {
+  overflow: hidden;
+}
+
+.twostep-bottomInner {
+  padding: 1.2em 1.5em 1.5em;
+}
+
+.twostep-bottomRow {
+  display: flex;
+  gap: 1.5em;
+}
+
+.twostep-bottomCol {
+  flex: 1;
+}
+
+.twostep-ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+}
+
+.twostep-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65em 0.9em;
+  border-radius: 0.7em;
+  font-family: var(--font-headings);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--color-text-main);
+  transition: all 0.2s var(--ease-hover);
+}
+
+.twostep-link:hover {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  padding-left: 1.15em;
+}
+
+.nav-pill-badge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.2em 0.55em;
+  border-radius: 999px;
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.nav-arr {
+  color: var(--color-primary);
+  font-size: 1.1rem;
+}
+
+.twostep-small {
+  margin-top: 1.2em;
+  padding-top: 0.9em;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  gap: 1.2em;
+}
+
+.social-link {
+  font-size: 0.78rem;
+  color: var(--color-text-subtle);
+  transition: color 0.2s ease;
+}
+
+.social-link:hover {
+  color: var(--color-primary);
+}
+
+/* Dropdown Practice Spotlight Card */
+.menu-product-card {
+  background: #f8fafc;
+  border: 1px solid var(--color-card-border);
+  border-radius: 1.1em;
+  padding: 1.2em;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.product-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.product-name {
+  font-family: var(--font-headings);
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin: 0.4em 0 0.2em;
+  color: var(--color-text-main);
+}
+
+.product-tagline {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+  margin-bottom: 0.8em;
+}
+
+.product-learn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-top: auto;
+}
+
+/* =========================================================================
+   CLEAN HERO SECTION (LIGHT THEME - NO OVERFLOW CLIPPING)
+   ========================================================================= */
+.hero-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-outer-bg);
+  padding: clamp(20px, 2vw, 40px) clamp(16px, 2.5vw, 40px);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.hero-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Main Outer Viewport Card (Light Theme) */
+.hero-card {
+  isolation: isolate;
+  background-color: var(--color-card-bg);
+  background-image: radial-gradient(circle at 50% -20%, rgba(30, 64, 175, 0.09) 0%, transparent 65%);
+  border-radius: 32px;
+  width: 100%;
+  max-width: 1720px;
+  margin-inline: auto;
+  position: relative;
+  /* NO overflow: hidden so content and metric cards are never cut off */
+  overflow: visible;
+  border: 1px solid var(--color-card-border);
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  padding: clamp(90px, 8vw, 120px) clamp(24px, 4.5vw, 64px) clamp(40px, 4.5vw, 60px);
+}
+
+/* Subtle Geometric Grid for Light Theme */
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 32px;
+  background-image: 
+    linear-gradient(rgba(30, 64, 175, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 64, 175, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at 50% 25%, black 30%, transparent 85%);
+  -webkit-mask-image: radial-gradient(circle at 50% 25%, black 30%, transparent 85%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Ambient Blue Glow Orb (Soft for light backgrounds) */
+.hero-glow-orb {
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(85vw, 800px);
+  height: 380px;
+  background: radial-gradient(ellipse at center, rgba(30, 64, 175, 0.12) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* =========================================================================
+   HERO CONTENT LAYOUT
+   ========================================================================= */
+.hero-content {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3.2vw, 48px);
+}
+
+.hero-main-group {
+  max-width: 1140px;
+}
+
+/* Eyebrow Badge Pill */
+.hero-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  padding: 0.55em 1.25em;
+  border-radius: 999px;
+  background: rgba(30, 64, 175, 0.06);
+  border: 1px solid rgba(30, 64, 175, 0.22);
+  font-family: var(--font-headings);
+  font-size: clamp(11px, 0.95vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-primary);
+  margin-bottom: clamp(16px, 1.8vw, 24px);
+  box-shadow: 0 2px 8px rgba(30, 64, 175, 0.06);
+}
+
+.eyebrow-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  box-shadow: 0 0 8px rgba(30, 64, 175, 0.6);
+  animation: pulse-dot 2s infinite ease-in-out;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.5; }
+}
+
+/* Main H1 Headline */
+.hero-headline {
+  font-family: var(--font-headings);
+  font-size: clamp(34px, 5.2vw, 76px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--color-text-main);
+  margin-bottom: clamp(18px, 2vw, 26px);
+}
+
+.headline-accent {
+  color: var(--color-primary);
+  display: inline;
+}
+
+/* Sub-headline Copy */
+.hero-subheadline {
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.25vw, 18px);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  max-width: 900px;
+  margin-bottom: clamp(24px, 2.5vw, 34px);
+}
+
+.hero-subheadline strong {
+  color: var(--color-text-main);
+  font-weight: 700;
+}
+
+.hero-subheadline-note {
+  display: block;
+  margin-top: 0.65em;
+  color: var(--color-text-subtle);
+  font-size: 0.95em;
+}
+
+/* CTA Buttons Row */
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1em;
+  margin-bottom: clamp(20px, 2.2vw, 30px);
+}
+
+.hero-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-family: var(--font-headings);
+  font-size: clamp(14px, 1vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.95em 1.9em;
+  border-radius: 999px;
+  box-shadow: 0 4px 16px var(--color-primary-glow);
+  transition: all 0.25s var(--ease-hover);
+}
+
+.hero-primary-btn:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(30, 64, 175, 0.4);
+}
+
+.hero-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  background: #ffffff;
+  border: 1px solid rgba(30, 64, 175, 0.25);
+  color: var(--color-primary);
+  font-family: var(--font-headings);
+  font-size: clamp(14px, 1vw, 15px);
+  font-weight: 700;
+  padding: 0.95em 1.7em;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  transition: all 0.25s var(--ease-hover);
+}
+
+.hero-secondary-btn:hover {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.btn-arrow {
+  transition: transform 0.2s ease;
+}
+
+.hero-primary-btn:hover .btn-arrow,
+.hero-secondary-btn:hover .btn-arrow {
+  transform: translateX(3px);
+}
+
+/* Trust Microcopy */
+.hero-trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5em;
+  font-size: clamp(12px, 0.9vw, 13.5px);
+  color: var(--color-text-subtle);
+  padding-bottom: clamp(16px, 1.8vw, 24px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.trust-item strong {
+  color: var(--color-text-muted);
+}
+
+.trust-icon {
+  color: var(--color-primary);
+  font-size: 1.1em;
+}
+
+/* =========================================================================
+   FOUR-COLUMN HIGH-IMPACT PROOF & METRICS GRID (LIGHT THEME)
+   ========================================================================= */
+.hero-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(14px, 1.5vw, 20px);
+  margin-top: clamp(8px, 1vw, 16px);
+}
+
+.metric-card {
+  background: var(--color-card-surface);
+  border: 1px solid var(--color-card-surface-border);
+  border-radius: 1.1em;
+  padding: clamp(18px, 1.6vw, 22px);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  transition: transform 0.25s var(--ease-hover), border-color 0.25s var(--ease-hover), box-shadow 0.25s var(--ease-hover);
+}
+
+.metric-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  box-shadow: 0 10px 24px rgba(30, 64, 175, 0.12);
+  background: #ffffff;
+}
+
+.metric-num {
+  font-family: var(--font-headings);
+  font-size: clamp(26px, 2.5vw, 38px);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-primary);
+  margin-bottom: 0.3em;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.metric-num span {
+  font-size: 0.85em;
+  font-weight: 700;
+}
+
+.metric-title {
+  font-family: var(--font-headings);
+  font-size: clamp(13px, 1vw, 14.5px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--color-text-main);
+  margin-bottom: 0.45em;
+}
+
+.metric-desc {
+  font-size: clamp(12px, 0.88vw, 13px);
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+
+/* =========================================================================
+   RESPONSIVE QUERIES
+   ========================================================================= */
+@media (max-width: 1100px) {
+  .hero-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .twostep-bottomRow {
+    flex-direction: column;
+  }
+
+  .hero-card {
+    padding-top: 96px;
+    padding-inline: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-primary-btn,
+  .hero-secondary-btn {
+    justify-content: center;
+  }
+
+  .twostep-logoTagline {
+    display: none;
+  }
+}

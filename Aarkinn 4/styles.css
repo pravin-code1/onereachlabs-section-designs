@@ -1,0 +1,746 @@
+/* ==========================================================================
+   Endcap Grid "Who We Work With" Section
+   Framework: OneReach Labs Section Design System (Native Vanilla HTML5 / CSS3 / ES6+)
+   Font Family: 'Endcap Grotesk', Hanken, Arial, sans-serif + 'Fraunces', Georgia, serif
+   ========================================================================== */
+
+/* --- Font Declarations --- */
+@font-face {
+  font-family: 'Endcap Grotesk';
+  src: url('assets/fonts/hanken-grotesk-variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Hanken';
+  src: url('assets/fonts/hanken-grotesk-normal-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Hanken';
+  src: url('assets/fonts/hanken-grotesk-normal-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Hanken';
+  src: url('assets/fonts/hanken-grotesk-normal-600.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('assets/fonts/fraunces-italic-300_900.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('assets/fonts/fraunces-normal-300_900.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- Theme Tokens --- */
+:root {
+  /* Font Stacks */
+  --font-display: 'Endcap Grotesk', Hanken, Arial, sans-serif;
+  --font-body: 'Endcap Grotesk', Hanken, Arial, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+
+  /* Color Palette - Light (Editorial / Endcap) */
+  --paper: #ffffff;
+  --bg-page: #ffffff;
+  --bg-subtle: #f8f9fa;
+  --ink: #181a17;
+  --muted: #5e6258;
+  --line: #181a17;
+  --line-subtle: rgba(24, 26, 23, 0.15);
+  --acid: #ffff92;
+  --acid-deep: #dce87a;
+  --acid-contrast: #181a17;
+  --shell: 1328px;
+
+  /* Header & Chrome */
+  --nav-bg: rgba(255, 255, 255, 0.94);
+  --nav-border: rgba(24, 26, 23, 0.1);
+  --nav-pill-bg: #f2f3f5;
+  --nav-pill-text: #181a17;
+
+  /* Animation Easing Curves */
+  --gx-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --gx-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* OneReach Labs Midnight Dark Theme */
+[data-theme="dark"] {
+  --paper: #0a1638;
+  --bg-page: #0a1638;
+  --bg-subtle: #0f1d47;
+  --ink: #ffffff;
+  --muted: #a2b1d8;
+  --line: rgba(143, 166, 255, 0.35);
+  --line-subtle: rgba(143, 166, 255, 0.18);
+  --acid: #ffff92;
+  --acid-deep: #dce87a;
+  --acid-contrast: #0a1638;
+
+  --nav-bg: rgba(10, 22, 56, 0.92);
+  --nav-border: rgba(143, 166, 255, 0.22);
+  --nav-pill-bg: rgba(143, 166, 255, 0.12);
+  --nav-pill-text: #ffffff;
+}
+
+/* --- Base Reset & Typography --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-body);
+  background-color: var(--bg-page);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.4s var(--gx-ease), color 0.4s var(--gx-ease);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--acid);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* --- Ambient Top Navigation Bar (OneReach Labs Suite Style) --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--nav-border);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.header-inner {
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-badge-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+.brand-title span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.brand-pill {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--acid);
+  color: #181a17;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(24, 26, 23, 0.12);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Control Pills (Mode & Theme Toggles) */
+.toggle-group {
+  display: inline-flex;
+  background: var(--nav-pill-bg);
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--line-subtle);
+}
+
+.toggle-btn {
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 650;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: all 0.25s var(--gx-ease);
+}
+
+.toggle-btn.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink);
+  background: var(--nav-pill-bg);
+  border: 1px solid var(--line-subtle);
+  border-radius: 999px;
+  transition: all 0.25s var(--gx-ease);
+}
+
+.theme-toggle-btn:hover {
+  background: var(--acid);
+  color: #181a17;
+  border-color: #181a17;
+}
+
+.theme-toggle-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* --- Container Shell --- */
+.shell {
+  width: calc(100% - 64px);
+  max-width: var(--shell);
+  margin-inline: auto;
+}
+
+@media (max-width: 650px) {
+  .shell {
+    width: calc(100% - 32px);
+  }
+}
+
+/* ==========================================================================
+   WHO WE WORK WITH SECTION (.hx-paths)
+   ========================================================================== */
+.hx-paths {
+  padding-block: clamp(70px, 8vw, 120px);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1100px;
+}
+
+/* Section Header (3-Column Layout: Eyebrow | Huge Title | Lead Paragraph) */
+.re-section-head {
+  display: grid;
+  grid-template-columns: 0.5fr 1.35fr 0.65fr;
+  align-items: start;
+  gap: 30px;
+  margin-bottom: 58px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 8px;
+}
+
+.re-section-head h2 {
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-size: clamp(48px, 6vw, 84px);
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+  color: var(--ink);
+}
+
+.re-section-head h2 em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.re-section-head > p:last-child {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 36ch;
+  padding-top: 10px;
+  transition: color 0.3s;
+}
+
+/* ==========================================================================
+   INTERACTIVE PATH GRID (3 x 2)
+   ========================================================================== */
+.hx-path-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: transparent;
+  transition: border-color 0.3s;
+}
+
+/* Individual Grid Card (.hx-path) */
+.hx-path {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 32px 30px 38px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.5s var(--gx-ease), border-color 0.3s;
+  outline: none;
+}
+
+.hx-path:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+  z-index: 2;
+}
+
+/* Top Right Action Arrow Box */
+.hx-path-go {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  transform-origin: 50% 50%;
+  transition: background 0.45s var(--gx-ease), color 0.45s var(--gx-ease), transform 0.6s var(--gx-spring), border-color 0.3s;
+}
+
+.hx-path-go svg {
+  width: 18px;
+  height: 18px;
+  margin: 0 !important;
+  display: block;
+  transition: transform 0.4s var(--gx-ease);
+}
+
+/* Card Number */
+.hx-path-n {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  margin-top: 4px;
+}
+
+/* Card Heading */
+.hx-path h3 {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 820;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+/* Card Description */
+.hx-path p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 34ch;
+  margin-top: 4px;
+  transition: color 0.3s var(--gx-ease);
+}
+
+/* ==========================================================================
+   HOVER & ACTIVE STATES (SIGNATURE ACID ACCENT)
+   ========================================================================== */
+.hx-path:hover {
+  background: var(--acid);
+}
+
+.hx-path:hover p {
+  color: #181a17;
+}
+
+.hx-path:hover .hx-path-n,
+.hx-path:hover h3 {
+  color: #181a17;
+}
+
+/* Top-right box flips 45deg into solid black diamond with acid arrow */
+.hx-path:hover .hx-path-go {
+  background: #181a17;
+  color: var(--acid);
+  border-color: #181a17;
+  transform: rotate(45deg);
+}
+
+.hx-path:hover .hx-path-go svg {
+  transform: rotate(-45deg); /* Keeps the arrow pointing upright diagonal */
+}
+
+/* SVG fills invert to solid ink on card hover */
+.hx-path:hover .hx-fill {
+  fill: #181a17;
+}
+
+/* Text inside SVG (e.g. "OPEN", "LEASE") flips to acid text */
+.hx-path:hover .hx-svg-label {
+  fill: var(--acid);
+}
+
+/* In dark mode, ensure strong contrast on hover */
+[data-theme="dark"] .hx-path:hover {
+  background: var(--acid);
+  color: #181a17;
+}
+
+[data-theme="dark"] .hx-path:hover .hx-ln {
+  stroke: #181a17;
+}
+
+[data-theme="dark"] .hx-path:hover .hx-path-go {
+  background: #181a17;
+  color: var(--acid);
+  border-color: #181a17;
+}
+
+/* ==========================================================================
+   SVG ILLUSTRATIONS & ANIMATION VOCABULARY
+   ========================================================================== */
+.hx-path svg {
+  display: block;
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  color: var(--ink);
+  margin: 6px 0 20px;
+  overflow: visible;
+  transition: color 0.3s;
+}
+
+/* Stroke lines */
+.hx-ln {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s;
+}
+
+.hx-soft {
+  stroke-opacity: 0.35;
+}
+
+/* Accent fills */
+.hx-fill {
+  fill: var(--acid-deep);
+  transition: fill 0.4s var(--gx-ease);
+}
+
+/* Text labels inside illustrations (e.g. OPEN, LEASE) */
+.hx-svg-label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  fill: #181a17;
+  transition: fill 0.3s;
+}
+
+/* Initial Scroll-Driven Line Draw */
+.is-drawable .hx-ln[pathLength="1"] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.3s var(--gx-ease) calc(var(--d, 0s) + var(--i, 0) * 0.08s);
+}
+
+.is-drawable.is-in .hx-ln[pathLength="1"] {
+  stroke-dashoffset: 0;
+}
+
+.is-drawable .hx-fill {
+  opacity: 0;
+  transform: scale(0.65);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: opacity 0.6s var(--gx-ease) 0.4s, transform 0.8s var(--gx-spring) 0.4s;
+}
+
+.is-drawable.is-in .hx-fill {
+  opacity: 1;
+  transform: none;
+}
+
+/* Micro-animations inside SVGs */
+.hx-win {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  animation: hx-lights 5.5s var(--gx-ease) infinite;
+  animation-delay: calc(var(--i, 0) * 0.35s);
+}
+
+.hx-bob {
+  animation: hx-bob 3.2s ease-in-out infinite;
+}
+
+.hx-swing {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: hx-swing 4s ease-in-out infinite;
+}
+
+.hx-pin {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: hx-pin 2.8s var(--gx-spring) infinite;
+  animation-delay: calc(var(--i, 0) * 0.32s);
+}
+
+.hx-endcap {
+  animation: hx-glow 3s ease-in-out infinite;
+}
+
+/* Animations pause by default and run on hover (or run continuously when toggled) */
+body:not(.anim-continuous) .hx-path .hx-win,
+body:not(.anim-continuous) .hx-path .hx-bob,
+body:not(.anim-continuous) .hx-path .hx-swing,
+body:not(.anim-continuous) .hx-path .hx-pin,
+body:not(.anim-continuous) .hx-path .hx-endcap {
+  animation-play-state: paused;
+}
+
+.hx-path:hover .hx-win,
+.hx-path:hover .hx-bob,
+.hx-path:hover .hx-swing,
+.hx-path:hover .hx-pin,
+.hx-path:hover .hx-endcap,
+.hx-path:focus-visible .hx-win,
+.hx-path:focus-visible .hx-bob,
+.hx-path:focus-visible .hx-swing,
+.hx-path:focus-visible .hx-pin,
+.hx-path:focus-visible .hx-endcap {
+  animation-play-state: running;
+}
+
+/* Keyframe Definitions */
+@keyframes hx-lights {
+  0%, 100% { fill: transparent; }
+  25%, 65% { fill: var(--acid); }
+}
+
+@keyframes hx-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+@keyframes hx-swing {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes hx-pin {
+  0%, 70%, 100% { transform: none; }
+  80% { transform: translateY(-7px); }
+}
+
+@keyframes hx-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+/* ==========================================================================
+   BOTTOM FOOTER LINKS ROW (.hx-paths-more)
+   ========================================================================== */
+.hx-paths-more {
+  display: flex;
+  gap: 36px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 36px;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  border-bottom: 1.5px solid currentColor;
+  padding-bottom: 4px;
+  transition: color 0.3s, gap 0.3s var(--gx-ease);
+}
+
+.text-link .ui-arrow {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  transition: transform 0.35s var(--gx-spring);
+}
+
+.text-link:hover {
+  gap: 15px;
+  color: var(--acid-deep);
+}
+
+[data-theme="dark"] .text-link:hover {
+  color: var(--acid);
+}
+
+.text-link:hover .ui-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .re-section-head {
+    grid-template-columns: 0.8fr 1.5fr 1fr;
+    gap: 24px;
+    margin-bottom: 44px;
+  }
+}
+
+@media (max-width: 900px) {
+  .re-section-head {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 36px;
+  }
+
+  .re-section-head > p:last-child {
+    max-width: 50ch;
+    padding-top: 0;
+  }
+
+  .hx-path-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hx-path {
+    padding: 26px 22px 30px;
+  }
+
+  .hx-path-go {
+    top: 20px;
+    right: 20px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-inner {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+
+  .hx-path-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hx-path {
+    padding: 22px 18px 26px;
+  }
+
+  .hx-path h3 {
+    font-size: 22px;
+  }
+
+  .hx-path p {
+    font-size: 13px;
+  }
+
+  .hx-path-go {
+    top: 16px;
+    right: 16px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .hx-paths-more {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

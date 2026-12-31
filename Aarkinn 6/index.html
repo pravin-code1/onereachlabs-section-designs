@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Highlights — OneReach Labs Live Section Design</title>
+  <meta name="description" content="Interactive Event Highlights section with silhouette cards, flip-reveal micro-interactions, and high-impact stat banner using the OneReach Labs component framework.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+
+  <!-- Preload Custom Variable Typefaces -->
+  <link rel="preload" href="assets/fonts/hanken-grotesk-variable.ttf" as="font" type="font/ttf" crossorigin>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. AMBIENT TOP NAVIGATION (OneReach Labs Integration)
+       ========================================================================= -->
+  <header class="site-nav" role="banner">
+    <div class="shell">
+      <div class="site-nav__inner">
+        <!-- Brand Wordmark -->
+        <a href="#top" class="site-nav__logo" aria-label="OneReach Labs">
+          OneReach<span>.</span>labs
+          <span class="site-nav__badge">Highlights</span>
+        </a>
+
+        <!-- Controls -->
+        <div class="site-nav__controls">
+          <!-- Dark / Light Theme Toggle -->
+          <button type="button" class="toggle-btn" id="theme-toggle" aria-label="Toggle Theme" title="Toggle Light / Dark mode">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. EVENT HIGHLIGHTS SECTION
+       ========================================================================= -->
+  <main>
+    <section class="event-highlights" id="highlights">
+      <div class="shell">
+
+        <!-- Section Header -->
+        <div class="event-highlights__header">
+          <div class="eyebrow-badge">
+            <svg width="10" height="11" viewBox="0 0 9 10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M1.07387 0.0924387L8.64148 4.3878C9.11951 4.65915 9.11951 5.33754 8.64148 5.60889L1.07387 9.90425C0.595848 10.1756 0 9.83807 0 9.29536V0.704643C0 0.161932 0.595848 -0.175607 1.07387 0.0957479V0.0924387Z" fill="#6A2CF5"/>
+            </svg>
+            <span>Event highlights</span>
+          </div>
+          <h1 class="event-highlights__title">Event highlights</h1>
+          <p class="event-highlights__subtitle">
+            See how leading organizations are building trusted data for AI, managing data at AI speed, and staying ahead of governance and regulatory demands.
+          </p>
+        </div>
+
+        <!-- 3-Card Interactive Grid -->
+        <div class="cards-grid">
+
+          <!-- Card 01: Live demos -->
+          <article class="fwrd-zoom-card fwrd-zoom-card--purple" aria-label="Live demos details">
+            <!-- Cutout Silhouette Artwork -->
+            <div class="fwrd-zoom-card__art" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="267" height="270" viewBox="0 0 267 270" fill="none">
+                <g class="fwrd-background">
+                  <path d="M0.378281 53.7086L1.18764e-05 262.373C-0.00715231 266.583 3.22784 270 7.22116 270H155.603C159.591 270 162.824 266.591 162.824 262.386V228.042C162.824 223.837 166.057 220.429 170.046 220.429H259.779C263.767 220.429 267 217.02 267 212.815V9.81707C267 4.39529 262.831 0 257.689 0H59.0059C55.0176 0 51.7844 3.40882 51.7844 7.61338V38.4954C51.7844 42.7003 48.5512 46.1092 44.5629 46.1092H7.59942C3.61649 46.1092 0.385445 49.5089 0.378281 53.7086Z" fill="#1A0C42"/>
+                </g>
+                <g class="fwrd-icon">
+                  <g transform="translate(7 7)">
+                    <circle cx="15.5" cy="15.5" r="15.5" fill="#D1F84C"/>
+                    <path d="M11.6375 8.14582L22.5269 14.7022C23.2147 15.1165 23.2147 16.1518 22.5269 16.5657L11.6375 23.1221C10.9497 23.5364 10.0898 23.0185 10.0898 22.1903V9.0776C10.0898 8.24939 10.9497 7.73152 11.6375 8.14582Z" fill="black"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Title Layer -->
+            <div class="fwrd-zoom-card__title-layer">
+              <h2 class="fwrd-zoom-card__title">Live demos</h2>
+            </div>
+
+            <!-- Text Description Layer -->
+            <div class="fwrd-zoom-card__text-layer">
+              <p class="fwrd-zoom-card__desc">
+                Enjoy live demos of shift-left data quality, AI agents grounded in quality scores and governed context, automating data management, reusable rules, and Master Data Management for AI.
+              </p>
+            </div>
+
+            <!-- Bottom-right Action Pill -->
+            <div class="fwrd-zoom-card__toggle" aria-hidden="true">
+              <svg class="fwrd-zoom-card__toggle-plus" width="13" height="13" viewBox="0 0 13 13" fill="none">
+                <path d="M1 6.2506H11.5012M6.2506 1V11.5012" stroke="#1A0C42" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <svg class="fwrd-zoom-card__toggle-minus" width="12" height="2" viewBox="0 0 12 2" fill="none">
+                <line y1="1" x2="12" y2="1" stroke="#1A0C42" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Card 02: Data leaders -->
+          <article class="fwrd-zoom-card fwrd-zoom-card--pink" aria-label="Data leaders details">
+            <!-- Cutout Silhouette Artwork -->
+            <div class="fwrd-zoom-card__art" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="267" height="270" viewBox="0 0 267 270" fill="none">
+                <g class="fwrd-background">
+                  <path d="M0.378281 53.7086L1.18764e-05 262.373C-0.00715231 266.583 3.22784 270 7.22116 270H155.603C159.591 270 162.824 266.591 162.824 262.386V228.042C162.824 223.837 166.057 220.429 170.046 220.429H259.779C263.767 220.429 267 217.02 267 212.815V9.81707C267 4.39529 262.831 0 257.689 0H59.0059C55.0176 0 51.7844 3.40882 51.7844 7.61338V38.4954C51.7844 42.7003 48.5512 46.1092 44.5629 46.1092H7.59942C3.61649 46.1092 0.385445 49.5089 0.378281 53.7086Z" fill="#33012A"/>
+                </g>
+                <g class="fwrd-icon">
+                  <g transform="translate(7 7)">
+                    <circle cx="15.5" cy="15.5" r="15.5" fill="#F655B5"/>
+                    <path d="M23.8313 15.1007C23.8313 20.1768 21.5642 22.7149 17.027 22.7149V19.885C19.1386 19.885 20.1934 18.6729 20.1934 16.2471V14.6967H16.8921V8.90234H23.0233C23.5619 11.2831 23.8313 13.3501 23.8313 15.1007ZM14.7342 15.1007C14.7342 20.1768 12.4429 22.7149 7.86238 22.7149V19.885C10.0188 19.885 11.0963 18.6729 11.0963 16.2471V14.6967H7.79492V8.90234H13.9262C14.4647 11.2831 14.7342 13.3501 14.7342 15.1007Z" fill="black"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Title Layer -->
+            <div class="fwrd-zoom-card__title-layer">
+              <h2 class="fwrd-zoom-card__title">Data leaders</h2>
+            </div>
+
+            <!-- Text Description Layer -->
+            <div class="fwrd-zoom-card__text-layer">
+              <p class="fwrd-zoom-card__desc">
+                Hear from data leaders at Lennar, Mondelēz and more on bringing AI agents into production, modernizing data environments, and leading the organizational change that comes with AI and analytics.
+              </p>
+            </div>
+
+            <!-- Bottom-right Action Pill -->
+            <div class="fwrd-zoom-card__toggle" aria-hidden="true">
+              <svg class="fwrd-zoom-card__toggle-plus" width="13" height="13" viewBox="0 0 13 13" fill="none">
+                <path d="M1 6.2506H11.5012M6.2506 1V11.5012" stroke="#33012A" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <svg class="fwrd-zoom-card__toggle-minus" width="12" height="2" viewBox="0 0 12 2" fill="none">
+                <line y1="1" x2="12" y2="1" stroke="#33012A" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </article>
+
+          <!-- Card 03: AI in 2027 -->
+          <article class="fwrd-zoom-card fwrd-zoom-card--yellow" aria-label="AI in 2027 details">
+            <!-- Cutout Silhouette Artwork -->
+            <div class="fwrd-zoom-card__art" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="267" height="270" viewBox="0 0 267 270" fill="none">
+                <g class="fwrd-background">
+                  <path d="M0.378281 53.7086L1.18764e-05 262.373C-0.00715231 266.583 3.22784 270 7.22116 270H155.603C159.591 270 162.824 266.591 162.824 262.386V228.042C162.824 223.837 166.057 220.429 170.046 220.429H259.779C263.767 220.429 267 217.02 267 212.815V9.81707C267 4.39529 262.831 0 257.689 0H59.0059C55.0176 0 51.7844 3.40882 51.7844 7.61338V38.4954C51.7844 42.7003 48.5512 46.1092 44.5629 46.1092H7.59942C3.61649 46.1092 0.385445 49.5089 0.378281 53.7086Z" fill="#D1F84C"/>
+                </g>
+                <g class="fwrd-icon">
+                  <g transform="translate(7 7)">
+                    <circle cx="15.5" cy="15.5" r="15.5" fill="#1A0C42"/>
+                    <path d="M8.11395 8.13616L18.7275 14.2583C19.3979 14.6452 19.3979 15.612 18.7275 15.9984L8.11395 22.1206C7.44359 22.5075 6.60547 22.0239 6.60547 21.2505V9.00623C6.60547 8.23288 7.44359 7.7493 8.11395 8.13616Z" fill="white"/>
+                    <path d="M16.2956 8.13616L26.9091 14.2583C27.5795 14.6452 27.5795 15.612 26.9091 15.9984L16.2956 22.1206C15.6252 22.5075 14.7871 22.0239 14.7871 21.2505V9.00623C14.7871 8.23288 15.6252 7.7493 16.2956 8.13616Z" fill="white"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Title Layer -->
+            <div class="fwrd-zoom-card__title-layer">
+              <h2 class="fwrd-zoom-card__title">AI in 2027</h2>
+            </div>
+
+            <!-- Text Description Layer -->
+            <div class="fwrd-zoom-card__text-layer">
+              <p class="fwrd-zoom-card__desc">
+                See what to expect in 2027: how data management teams will partner with the business on AI, why trust, context, and semantic layers will matter more; how AI will change data issue detection and remediation; and where AI governance and regulation are headed.
+              </p>
+            </div>
+
+            <!-- Bottom-right Action Pill -->
+            <div class="fwrd-zoom-card__toggle" aria-hidden="true">
+              <svg class="fwrd-zoom-card__toggle-plus" width="13" height="13" viewBox="0 0 13 13" fill="none">
+                <path d="M1 6.2506H11.5012M6.2506 1V11.5012" stroke="#1A0C42" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <svg class="fwrd-zoom-card__toggle-minus" width="12" height="2" viewBox="0 0 12 2" fill="none">
+                <line y1="1" x2="12" y2="1" stroke="#1A0C42" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Lower Stat Banner (67% Callout) -->
+        <aside class="stat-banner" aria-label="Data trust statistics">
+          <!-- Geometric Cutout Artwork -->
+          <div class="stat-banner__art" aria-hidden="true">
+            <svg width="294" height="238" viewBox="0 0 294 238" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <mask id="mask0_stat" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="294" height="238">
+                <rect width="294" height="238" fill="#A01C1C"/>
+              </mask>
+              <g mask="url(#mask0_stat)">
+                <path d="M-71.002 238L131.327 238C141.274 238 149.332 229.944 149.332 220.001L149.332 162.611C149.332 152.668 157.39 144.612 167.337 144.612L275.995 144.612C285.942 144.612 294 136.557 294 126.614L294 17.9987C294 8.05548 285.942 -3.12221e-05 275.995 -3.20916e-05L134.108 -4.44958e-05C124.161 -4.53654e-05 116.103 8.05546 116.103 17.9987L116.103 93.3888C116.103 103.332 108.044 111.388 98.0978 111.388L-70.9951 111.388C-80.9417 111.388 -89 119.443 -89 129.386L-89 220.001C-89 229.944 -80.9417 238 -70.9951 238L-71.002 238Z" fill="#CDB9FC"/>
+                <!-- 67% Graphic Typography -->
+                <path d="M173.475 55.945C173.042 54.125 172.284 52.76 171.2 51.85C170.16 50.94 168.644 50.485 166.65 50.485C163.66 50.485 161.45 51.6983 160.02 54.125C158.634 56.5083 157.919 60.4083 157.875 65.825C158.915 64.0917 160.432 62.7483 162.425 61.795C164.419 60.7983 166.585 60.3 168.925 60.3C171.742 60.3 174.234 60.9067 176.4 62.12C178.567 63.3333 180.257 65.11 181.47 67.45C182.684 69.7467 183.29 72.52 183.29 75.77C183.29 78.8467 182.662 81.5983 181.405 84.025C180.192 86.4083 178.394 88.2717 176.01 89.615C173.627 90.9583 170.789 91.63 167.495 91.63C162.989 91.63 159.435 90.6333 156.835 88.64C154.279 86.6467 152.48 83.8733 151.44 80.32C150.444 76.7233 149.945 72.3033 149.945 67.06C149.945 59.13 151.31 53.15 154.04 49.12C156.77 45.0467 161.082 43.01 166.975 43.01C171.525 43.01 175.057 44.245 177.57 46.715C180.084 49.185 181.535 52.2617 181.925 55.945H173.475ZM166.845 67.775C164.549 67.775 162.62 68.4467 161.06 69.79C159.5 71.1333 158.72 73.0833 158.72 75.64C158.72 78.1967 159.435 80.2117 160.865 81.685C162.339 83.1583 164.397 83.895 167.04 83.895C169.38 83.895 171.222 83.18 172.565 81.75C173.952 80.32 174.645 78.3917 174.645 75.965C174.645 73.4517 173.974 71.4583 172.63 69.985C171.33 68.5117 169.402 67.775 166.845 67.775ZM218.643 51.005L201.353 91.5H192.123L209.543 52.045H187.313V44.245H218.643V51.005ZM221.053 55.75C221.053 52.4567 222.006 49.8783 223.913 48.015C225.863 46.1517 228.355 45.22 231.388 45.22C234.421 45.22 236.891 46.1517 238.798 48.015C240.748 49.8783 241.723 52.4567 241.723 55.75C241.723 59.0867 240.748 61.6867 238.798 63.55C236.891 65.4133 234.421 66.345 231.388 66.345C228.355 66.345 225.863 65.4133 223.913 63.55C222.006 61.6867 221.053 59.0867 221.053 55.75ZM262.783 46L237.238 91.5H228.398L253.878 46H262.783ZM231.323 50.68C228.94 50.68 227.748 52.37 227.748 55.75C227.748 59.1733 228.94 60.885 231.323 60.885C232.493 60.885 233.403 60.4733 234.053 59.65C234.703 58.7833 235.028 57.4833 235.028 55.75C235.028 52.37 233.793 50.68 231.323 50.68ZM249.588 81.685C249.588 78.3483 250.541 75.77 252.448 73.95C254.398 72.0867 256.89 71.155 259.923 71.155C262.956 71.155 265.405 72.0867 267.268 73.95C269.175 75.77 270.128 78.3483 270.128 81.685C270.128 85.0217 269.175 87.6217 267.268 89.485C265.405 91.3483 262.956 92.28 259.923 92.28C256.846 92.28 254.355 91.3483 252.448 89.485C250.541 87.6217 249.588 85.0217 249.588 81.685ZM259.858 76.615C257.388 76.615 256.153 78.305 256.153 81.685C256.153 85.1083 257.388 86.82 259.858 86.82C262.285 86.82 263.498 85.1083 263.498 81.685C263.498 78.305 262.285 76.615 259.858 76.615Z" fill="black"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Editorial Content -->
+          <div class="stat-banner__content">
+            <h2 class="stat-banner__heading">
+              of data leaders don't fully trust the data in their organisation. Yet they're being asked to scale AI faster than ever.
+            </h2>
+            <ul class="stat-banner__list">
+              <li class="stat-banner__item">
+                <span class="stat-banner__item-icon" aria-hidden="true">
+                  <svg width="8" height="9" viewBox="0 0 8 9" fill="none">
+                    <path d="M1 1.5L7 4.5L1 7.5V1.5Z" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span>What changed in 2026</span>
+              </li>
+              <li class="stat-banner__item">
+                <span class="stat-banner__item-icon" aria-hidden="true">
+                  <svg width="8" height="9" viewBox="0 0 8 9" fill="none">
+                    <path d="M1 1.5L7 4.5L1 7.5V1.5Z" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span>How leading organizations are responding</span>
+              </li>
+              <li class="stat-banner__item">
+                <span class="stat-banner__item-icon" aria-hidden="true">
+                  <svg width="8" height="9" viewBox="0 0 8 9" fill="none">
+                    <path d="M1 1.5L7 4.5L1 7.5V1.5Z" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span>What to prioritize as you plan for 2027</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       3. AMBIENT FOOTER (OneReach Labs standard)
+       ========================================================================= -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="shell">
+      <div class="site-footer__inner">
+        <p>&copy; 2026 OneReach Labs &middot; Component Architecture</p>
+        <p>Font Family: <code>'Endcap Grotesk', Hanken, Arial, sans-serif</code></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="app.js" defer></script>
+</body>
+</html>
